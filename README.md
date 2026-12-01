@@ -73,3 +73,9 @@ export default defineConfig([
 ])
 
 ```
+
+## Optional: real place names (Google Geocoding API v4)
+
+After the user agrees in the app, Exifear sends each GPS photo's latitude and longitude (nothing else) to Google to look up the street, neighbourhood or landmark. To enable it, copy `.env.example` to `.env.local` and set `VITE_GOOGLE_MAPS_API_KEY`. Without a key the app uses the offline city names.
+
+A `VITE_` variable is embedded in the client bundle by design, so restrict the key in Google Cloud Console (HTTP referrer restriction plus an API restriction to the Geocoding API).
