@@ -1,0 +1,78 @@
+/* OsmNoticeModal — blocking disclosure dialog shown before any map tile request */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 460px;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--color-charcoal) 92%, transparent);
+  border: var(--border-subtle);
+  border-top: 3px solid var(--color-accent-red);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  box-shadow: 0 0 24px var(--color-glow-dim);
+}
+
+.dialog:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 2px;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading, 'Creepster', serif);
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+  color: var(--color-bone);
+}
+
+.text {
+  margin: 0 0 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.button:hover {
+  border-color: var(--color-accent-red);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--color-accent-red-deep);
+  border-color: var(--color-accent-red);
+  color: var(--color-on-accent);
+}

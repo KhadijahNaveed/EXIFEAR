@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
   /* ── Colour tokens ──────────────────────────────────────── */
   --color-bg:             #0a0a0a;
@@ -9,9 +7,28 @@
   --color-accent-green:   #1a3a1a;
   --color-accent-purple:  #2d1f3d;
   --color-text-primary:   #d4d4d4;
+  --color-text-secondary: #9a9a9a;
   --color-text-dim:       #666666;
   --color-glow-red:       rgba(204, 34, 0, 0.6);
   --color-glow-dim:       rgba(80, 80, 80, 0.3);
+
+  /* ── Landing / cinematic tokens ─────────────────────────── */
+  --color-bone:              #e8e2d6;
+  --color-charcoal:          #161616;
+  --color-accent-red-deep:   #a81c00;
+  --color-accent-red-text:   #ff5a40; /* crimson readable as small text, 6:1 on --color-bg */
+  --color-on-accent:         #ffffff;
+  --color-spectral-purple:   #7a5fb0;
+  --color-spectral-green:    #3f7a4a;
+  --color-glow-red-soft:     rgba(204, 34, 0, 0.28);
+  --color-glow-red-faint:    rgba(204, 34, 0, 0.12);
+  --color-crimson-line:      rgba(204, 34, 0, 0.75);
+  --color-ink-glass:         rgba(10, 10, 10, 0.82);
+  --color-ink-glass-soft:    rgba(10, 10, 10, 0.6);
+  --color-glass:             rgba(17, 17, 17, 0.78);
+  --color-scanline:          rgba(255, 255, 255, 0.025);
+  --border-bone: 1px solid rgba(232, 226, 214, 0.55);
+  --border-crimson: 1px solid rgba(204, 34, 0, 0.55);
 
   /* ── Border / surface tokens ────────────────────────────── */
   --border-subtle: 1px solid rgba(255, 255, 255, 0.08);

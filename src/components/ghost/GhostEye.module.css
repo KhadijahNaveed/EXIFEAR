@@ -1,0 +1,57 @@
+.eye {
+  display: block;
+  pointer-events: none;
+  overflow: visible;
+  height: auto;
+}
+
+.glowRed {
+  filter: drop-shadow(0 0 24px var(--color-glow-red));
+}
+
+.glowDim {
+  opacity: 0.3;
+  filter: none;
+}
+
+.glowDim .irisGroup {
+  filter: grayscale(1);
+}
+
+/* SVG gradient stops, driven by theme tokens */
+.scleraEdge { stop-color: var(--color-bg); }
+.scleraMid { stop-color: var(--color-surface-raised); }
+.scleraCore { stop-color: var(--color-text-secondary); }
+.irisCore { stop-color: var(--color-accent-red); }
+.irisMid { stop-color: var(--color-accent-red); stop-opacity: 0.8; }
+.irisEdge { stop-color: var(--color-bg); }
+.outline { stroke: var(--color-bg); fill: none; stroke-width: 3; }
+.vein { stroke: var(--color-accent-red); stroke-opacity: 0.35; stroke-width: 0.8; fill: none; stroke-linecap: round; }
+.stroke { stroke: var(--color-text-primary); stroke-opacity: 0.25; stroke-width: 0.6; }
+.strokeDark { stroke: var(--color-bg); stroke-opacity: 0.55; stroke-width: 0.7; }
+.pupil { fill: var(--color-bg); }
+.highlight { fill: var(--color-text-primary); fill-opacity: 0.85; }
+.lid { fill: var(--color-bg); }
+
+.irisGroup {
+  will-change: transform;
+}
+
+.lid {
+  transform-box: fill-box;
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+/* Idle blink: 6 s cycle, closes and opens within 300 ms (5% of 6 s) */
+@media (prefers-reduced-motion: no-preference) {
+  .blinking .lid {
+    animation: eyeBlink 6s ease-in-out infinite;
+  }
+}
+
+@keyframes eyeBlink {
+  0%, 95% { transform: scaleY(0); }
+  97.5% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}

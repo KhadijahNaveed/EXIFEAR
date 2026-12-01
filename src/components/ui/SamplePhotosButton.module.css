@@ -1,0 +1,52 @@
+/* Secondary ghost button: transparent, bone outline, crimson on hover */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.5rem;
+  background: var(--color-ink-glass-soft);
+  border: var(--border-bone);
+  border-radius: var(--radius-md);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Photo-stack icon drawn from borders */
+.btn::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-shadow: 3px -3px 0 -1px var(--color-ink-glass), 3px -3px 0 0 currentColor;
+  margin-right: 3px;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--color-accent-red);
+  box-shadow: 0 0 14px -2px var(--color-glow-red);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent-red-text);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  cursor: progress;
+  color: var(--color-text-secondary);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}

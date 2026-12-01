@@ -1,0 +1,106 @@
+/* EntryScreen: cinematic landing. Layers, bottom to top: fog canvas, atmosphere, content. */
+
+.screen {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+
+/* Content sits above the fog canvas and the atmosphere layers */
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Fixed full-screen depth layers (no pointer interaction, no content masking) */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.vignette,
+.scanlines,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 45%,
+    var(--color-ink-glass) 120%
+  );
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    var(--color-scanline) 0,
+    var(--color-scanline) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.grain {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Low crimson light bleeding from the hero focal point (scrolls away with the hero) */
+.bleed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(100svh, 640px);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 16%,
+    var(--color-glow-red-soft) 0%,
+    var(--color-glow-red-faint) 40%,
+    transparent 72%
+  );
+}
+
+@media (min-width: 1024px) {
+  .bleed {
+    background: radial-gradient(
+      ellipse 55% 55% at 74% 42%,
+      var(--color-glow-red-soft) 0%,
+      var(--color-glow-red-faint) 40%,
+      transparent 72%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bleed {
+    animation: bleedPulse 7s ease-in-out infinite;
+  }
+}
+
+@keyframes bleedPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* Thin crimson line between sections */
+.divider {
+  width: min(960px, calc(100% - 2rem));
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent-red) 50%,
+    transparent
+  );
+  box-shadow: 0 0 12px 1px var(--color-glow-red);
+}

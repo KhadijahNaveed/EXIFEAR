@@ -1,0 +1,48 @@
+.root {
+  width: 100%;
+}
+
+.tablist {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tab {
+  flex: 1 1 0;
+  max-width: 12rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition-fast, 150ms ease), border-color var(--transition-fast, 150ms ease);
+}
+
+.tab:hover {
+  color: var(--color-bone);
+}
+
+.tabSelected {
+  color: var(--color-bone);
+  background: var(--color-surface-raised);
+  border-color: var(--color-crimson-line);
+  box-shadow: 0 0 14px -4px var(--color-glow-red);
+}
+
+.tab:focus-visible,
+.panel:focus-visible {
+  outline: 2px solid var(--color-accent-red-text);
+  outline-offset: 3px;
+}
+
+.panel[hidden] {
+  display: none;
+}

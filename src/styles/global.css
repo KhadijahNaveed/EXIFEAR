@@ -60,6 +60,28 @@ canvas {
   justify-content: center;
 }
 
+/* Scroll reveal: content is visible unless useReveal marks it pending */
+[data-reveal='pending'] {
+  opacity: 0;
+}
+
+[data-reveal='shown'] {
+  opacity: 1;
+  transition:
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='pending'] {
+    transform: translateY(12px);
+  }
+
+  [data-reveal='shown'] {
+    transform: none;
+  }
+}
+
 /* Dark card / panel surface */
 .surface-card {
   background: var(--color-surface);

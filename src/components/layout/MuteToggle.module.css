@@ -1,0 +1,22 @@
+/* MuteToggle — fixed position button visible on every screen */
+
+.muteToggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 900;
+  background: var(--color-surface-raised);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.muteToggle:hover,
+.muteToggle:focus-visible {
+  background: var(--color-surface);
+  color: var(--color-accent-red);
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 2px;
+}

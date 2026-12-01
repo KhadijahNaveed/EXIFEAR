@@ -20,7 +20,9 @@ const initialState: AppState = {
   aiFingerprintResults: {},
   isSampleSession: false,
   osmNoticeAcknowledged: false,
+  geocodeConsent: 'unknown',
   isMuted: true,
+  warnings: [],
 };
 
 // ── Reducer ───────────────────────────────────────────────────────────────────
@@ -36,7 +38,8 @@ function updatePhoto(
 function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
     case 'PHOTOS_LOADED': {
-      const isSampleSession = action.photos.some((p) => p.source === 'sample');
+      const isSampleSession = 
+        action.photos.length > 0 && action.photos.every((p) => p.source === 'sample');
       return {
         ...state,
         photos: action.photos,
@@ -98,6 +101,8 @@ function reducer(state: AppState, action: Action): AppState {
         photos: updatePhoto(state.photos, action.photoId, {
           cleanStatus: 'done',
           cleanObjectUrl: action.objectUrl,
+          cleanFileName: action.fileName,
+          cleanError: undefined,
         }),
       };
 
@@ -113,8 +118,29 @@ function reducer(state: AppState, action: Action): AppState {
     case 'OSM_NOTICE_ACK':
       return { ...state, osmNoticeAcknowledged: true };
 
+    case 'GEOCODE_CONSENT':
+      return { ...state, geocodeConsent: action.consent };
+
+    case 'GEOCODE_START':
+      return {
+        ...state,
+        photos: updatePhoto(state.photos, action.photoId, { geocode: { status: 'loading' } }),
+      };
+
+    case 'GEOCODE_DONE':
+      return {
+        ...state,
+        photos: updatePhoto(state.photos, action.photoId, { geocode: action.result }),
+      };
+
     case 'TOGGLE_MUTE':
       return { ...state, isMuted: !state.isMuted };
+
+    case 'ADD_WARNINGS':
+      return { ...state, warnings: [...state.warnings, ...action.warnings] };
+
+    case 'CLEAR_WARNINGS':
+      return { ...state, warnings: [] };
 
     case 'RESET':
       return initialState;

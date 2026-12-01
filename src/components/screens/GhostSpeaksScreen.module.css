@@ -1,0 +1,255 @@
+/* GhostSpeaksScreen: dark vignette, ghost above centred story, eye-grid strip, action row. */
+
+.screen {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 960px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  justify-content: center;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.vignette,
+.scanlines,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+
+/* Heavier vignette than the landing page: the room is dark, the ghost is the light */
+.vignette {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    transparent 30%,
+    var(--color-ink-glass) 95%
+  );
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    var(--color-scanline) 0,
+    var(--color-scanline) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.grain {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bleed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(100svh, 640px);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 22%,
+    var(--color-glow-red-soft) 0%,
+    var(--color-glow-red-faint) 40%,
+    transparent 72%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bleed {
+    animation: bleedPulse 7s ease-in-out infinite;
+  }
+}
+
+@keyframes bleedPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.ghostWrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 0.5rem;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--color-bone);
+  text-shadow:
+    0 0 2px var(--color-accent-red),
+    0 0 14px var(--color-glow-red),
+    0 0 34px var(--color-glow-red);
+}
+
+.story {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.waitingText {
+  font-size: var(--font-size-md);
+  color: var(--color-bone);
+}
+
+.progress {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ── Eye grid strip ─────────────────────────────────────── */
+.eyeGrid {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.thumb {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.thumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbEye {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  line-height: 0;
+  pointer-events: none;
+}
+
+/* ── Actions ────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(180deg, var(--color-accent-red), var(--color-accent-red-deep));
+  color: var(--color-on-accent);
+  border: 1px solid var(--color-crimson-line);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow:
+    0 0 16px -2px var(--color-glow-red),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: box-shadow var(--transition-fast, 150ms ease), filter var(--transition-fast, 150ms ease);
+}
+
+.primary:hover:not(:disabled):not([aria-disabled='true']) {
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 28px 2px var(--color-glow-red),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.primary:disabled,
+.primary[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.primary:focus-visible,
+.startOver:focus-visible {
+  outline: 2px solid var(--color-accent-red-text);
+  outline-offset: 3px;
+}
+
+.startOver {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+.startOver:hover {
+  color: var(--color-bone);
+}
+
+@media (max-width: 479px) {
+  .primary {
+    width: 100%;
+  }
+}

@@ -23,6 +23,44 @@ export interface ExtractedMetadata {
   rawXmpFields: Record<string, unknown>;  // full XMP block for C2PA scan
 }
 
+/** Synthetic metadata record matching the EXIF embedded in a bundled sample JPEG. */
+export interface SampleRecord {
+  fileName: string;
+  latitude: number;
+  longitude: number;
+  timestamp: string;        // ISO 8601, local time without zone
+  make: string;
+  model: string;
+  bearing: number;          // 0..359 degrees
+}
+
+export type GeocodeStatus = 'success' | 'no_results' | 'error' | 'timeout' | 'unconfigured';
+export type GeocodeConsent = 'unknown' | 'granted' | 'denied';
+
+/** Address parts that Google returned; absent when Google did not return them. */
+export interface GeocodeComponents {
+  landmark?: string;
+  street?: string;
+  neighborhood?: string;
+  city?: string;
+  region?: string;
+  country?: string;
+}
+
+/** Outcome of a Google Geocoding v4 reverse lookup. R16 */
+export interface GeocodeResult {
+  status: GeocodeStatus;
+  label?: string;
+  formattedAddress?: string;
+  components?: GeocodeComponents;
+  granularity?: string;
+  error?: string;
+}
+
+export interface GeocodeLoading {
+  status: 'loading';
+}
+
 export interface Photo {
   id: string;               // crypto.randomUUID()
   file: File;               // original File object (never leaves browser)
@@ -32,8 +70,10 @@ export interface Photo {
   extractionError?: string; // non-fatal warning message
   cleanStatus: CleanStatus;
   cleanObjectUrl?: string;  // URL after successful canvas clean
+  cleanFileName?: string;   // download name for the cleaned file
   cleanError?: string;
   heicSupport?: HeicSupport;
+  geocode?: GeocodeResult | GeocodeLoading;  // Google reverse geocode, only after consent
 }
 
 export interface GpsCluster {
@@ -77,7 +117,9 @@ export interface AppState {
   aiFingerprintResults: Record<string, AiFingerprintResult>; // keyed by photo.id
   isSampleSession: boolean;
   osmNoticeAcknowledged: boolean;
+  geocodeConsent: GeocodeConsent;
   isMuted: boolean;
+  warnings: string[];       // upload validation warnings shown in the drop zone
 }
 
 export type Action =
@@ -88,9 +130,25 @@ export type Action =
   | { type: 'STORY_GENERATED'; story: StoryResult }
   | { type: 'AI_FINGERPRINT_DONE'; photoId: string; result: AiFingerprintResult }
   | { type: 'CLEAN_START'; photoId: string }
-  | { type: 'CLEAN_DONE'; photoId: string; objectUrl: string }
+  | { type: 'CLEAN_DONE'; photoId: string; objectUrl: string; fileName?: string }
   | { type: 'CLEAN_ERROR'; photoId: string; error: string }
   | { type: 'OSM_NOTICE_ACK' }
+  | { type: 'GEOCODE_CONSENT'; consent: 'granted' | 'denied' }
+  | { type: 'GEOCODE_START'; photoId: string }
+  | { type: 'GEOCODE_DONE'; photoId: string; result: GeocodeResult }
   | { type: 'TOGGLE_MUTE' }
+  | { type: 'ADD_WARNINGS'; warnings: string[] }
+  | { type: 'CLEAR_WARNINGS' }
   | { type: 'RESET' }
   | { type: 'SET_ERROR'; error: string };
+
+/** Nearest bundled city for a GPS point (offline lookup). R7.2 */
+export interface PlaceInfo {
+  name: string;
+  country: string;
+  distanceKm: number;
+}
+
+export type CleanResult =
+  | { ok: true; blob: Blob; fileName: string }
+  | { ok: false; error: string };

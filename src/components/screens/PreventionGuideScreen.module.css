@@ -1,0 +1,84 @@
+/* Prevention Guide: shares the GhostSpeaks atmosphere via its CSS module; adds cards and callout. */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-md);
+  color: var(--color-bone);
+}
+
+.title {
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+}
+
+.cardTitle {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.steps li {
+  position: relative;
+  counter-increment: step;
+  padding-left: 2rem;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.steps li::before {
+  content: counter(step) ".";
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-accent-red-text);
+}
+
+.callout {
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-crimson-line);
+  border-radius: var(--radius-md, 8px);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.callout p {
+  margin: 0 0 0.75rem;
+}

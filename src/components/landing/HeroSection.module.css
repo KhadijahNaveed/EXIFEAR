@@ -1,0 +1,418 @@
+/* Hero: asymmetric case-file composition. Eye entity first in the DOM so it sits above on small screens. */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 1rem 1rem 0.5rem;
+  overflow-x: clip;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ── Eye entity ─────────────────────────────────────────── */
+.entity {
+  --eye-w: 160px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 260px);
+  height: 110px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.eye {
+  position: relative;
+  z-index: 2;
+  width: var(--eye-w);
+  height: auto;
+}
+
+.aura {
+  position: absolute;
+  inset: -30% -25%;
+  background:
+    radial-gradient(
+      ellipse at center,
+      var(--color-glow-red-soft) 0%,
+      var(--color-glow-red-faint) 35%,
+      transparent 68%
+    ),
+    radial-gradient(ellipse at 50% 55%, var(--color-ink-glass) 0%, transparent 72%);
+  z-index: 0;
+}
+
+.ring {
+  position: absolute;
+  border: 1px solid var(--color-crimson-line);
+  border-radius: 50%;
+  opacity: 0.35;
+  z-index: 1;
+}
+
+.ring1 { inset: 12% 2%; }
+.ring2 { inset: -6% -8%; border-style: dashed; opacity: 0.22; }
+.ring3 { inset: -24% -20%; opacity: 0.14; }
+
+.tendrils {
+  position: absolute;
+  width: 152%;
+  height: 144%;
+  left: -26%;
+  top: -22%;
+  overflow: visible;
+  z-index: 1;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.tendrilA,
+.tendrilB {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+}
+
+.tendrilA { stroke: var(--color-spectral-purple); opacity: 0.4; }
+.tendrilB { stroke: var(--color-accent-red); opacity: 0.35; }
+
+/* Floating leaked-data chips: hidden on small screens to keep the CTAs above the fold */
+.chip {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--color-glass);
+  border: var(--border-crimson);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 14px -4px var(--color-glow-red);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-bone);
+  white-space: nowrap;
+}
+
+.chipBadge span {
+  padding: 0 0.3125rem;
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.chipA { top: 4%; left: 0; }
+.chipB { top: 40%; right: -2%; }
+.chipC { bottom: 4%; left: 6%; }
+
+/* ── Copy column ────────────────────────────────────────── */
+.copy {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+/* Soft dark backdrop so text stays above 4.5:1 when fog drifts behind it */
+.copy::before {
+  content: '';
+  position: absolute;
+  inset: -1.25rem -1.5rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at 40% 50%, var(--color-ink-glass) 0%, transparent 75%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.18em;
+  color: var(--color-accent-red-text);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: var(--color-accent-red);
+  box-shadow: 0 0 8px var(--color-glow-red);
+}
+
+.title {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 16vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--color-bone);
+  text-shadow:
+    0 0 2px var(--color-accent-red),
+    0 0 14px var(--color-glow-red),
+    0 0 34px var(--color-glow-red),
+    0 6px 44px var(--color-accent-red-deep);
+}
+
+/* Offset duplicate layers for a subtle glitch fringe. Generated content is silent to screen readers. */
+.title::before,
+.title::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  text-shadow: none;
+}
+
+.title::before {
+  color: var(--color-accent-red-text);
+  opacity: 0.6;
+  transform: translate(-2px, 1px);
+}
+
+.title::after {
+  color: var(--color-spectral-purple);
+  opacity: 0.6;
+  transform: translate(2px, -1px);
+}
+
+.headline {
+  font-size: clamp(1.25rem, 4.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-bone);
+}
+
+.description {
+  max-width: 34rem;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+}
+
+.actions {
+  width: 100%;
+  max-width: 35rem;
+  margin-top: 0.25rem;
+}
+
+.secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 0.5rem;
+}
+
+.trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.lock {
+  flex-shrink: 0;
+  color: var(--color-accent-red-text);
+}
+
+.cue {
+  grid-column: 1 / -1;
+  justify-self: center;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-ink-glass-soft);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+.cue:hover,
+.cue:focus-visible {
+  color: var(--color-bone);
+}
+
+.cue:focus-visible {
+  outline: 2px solid var(--color-accent-red-text);
+  outline-offset: 2px;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .inner {
+    gap: 1.25rem;
+  }
+
+  .entity {
+    --eye-w: 260px;
+    width: min(100%, 440px);
+    height: 220px;
+  }
+
+  .chip {
+    display: inline-flex;
+  }
+
+  .copy {
+    width: 100%;
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .title {
+    font-size: clamp(5rem, 11vw, 7rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: 3rem;
+  }
+
+  .copy {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin: 0;
+  }
+
+  .entity {
+    --eye-w: 360px;
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 480px);
+    height: 340px;
+  }
+
+  .title {
+    font-size: clamp(6rem, 10vw, 9.5rem);
+  }
+}
+
+/* Keep both buttons in the first viewport on short screens */
+@media (max-height: 700px) {
+  .hero {
+    padding-top: 0.5rem;
+  }
+  .inner {
+    gap: 0.5rem;
+  }
+  .copy {
+    gap: 0.5rem;
+  }
+}
+
+/* ── Motion (everything that moves more than 2 px) ──────── */
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    animation: flicker 6s linear infinite;
+  }
+
+  .title::before {
+    animation: glitchA 7s steps(1, end) infinite;
+  }
+
+  .title::after {
+    animation: glitchB 7s steps(1, end) infinite;
+  }
+
+  .aura {
+    animation: auraPulse 5s ease-in-out infinite;
+  }
+
+  .ring1 { animation: ringScan 6s ease-out infinite; }
+  .ring2 { animation: ringScan 6s ease-out 2s infinite; }
+  .ring3 { animation: ringScan 6s ease-out 4s infinite; }
+
+  .tendrils {
+    animation: tendrilSway 9s ease-in-out infinite alternate;
+  }
+
+  .chipA { animation: chipFloat 5s ease-in-out infinite alternate; }
+  .chipB { animation: chipFloat 6s ease-in-out -2s infinite alternate; }
+  .chipC { animation: chipFloat 5.5s ease-in-out -4s infinite alternate; }
+
+  .eyebrow::before {
+    animation: eyebrowBlink 3s ease-in-out infinite;
+  }
+
+  .chevron {
+    animation: bob 2s ease-in-out infinite;
+  }
+}
+
+/* Opacity only; dips are at least 1 s apart so never more than two per second */
+@keyframes flicker {
+  0%, 21%, 24%, 52%, 55%, 79%, 100% { opacity: 1; }
+  22%, 53% { opacity: 0.82; }
+  22.8% { opacity: 0.95; }
+  80% { opacity: 0.9; }
+  81% { opacity: 1; }
+}
+
+/* Two short glitch bursts per 7 s cycle, never more than one per second */
+@keyframes glitchA {
+  0%, 38%, 41%, 78%, 81%, 100% { transform: translate(-2px, 1px); clip-path: none; }
+  39% { transform: translate(-6px, 0); clip-path: inset(18% 0 58% 0); }
+  40% { transform: translate(4px, 0); clip-path: inset(62% 0 12% 0); }
+  79% { transform: translate(-5px, 2px); clip-path: inset(40% 0 35% 0); }
+  80% { transform: translate(3px, 0); clip-path: inset(8% 0 72% 0); }
+}
+
+@keyframes glitchB {
+  0%, 38%, 41%, 78%, 81%, 100% { transform: translate(2px, -1px); clip-path: none; }
+  39% { transform: translate(6px, 0); clip-path: inset(50% 0 28% 0); }
+  40% { transform: translate(-4px, 0); clip-path: inset(10% 0 70% 0); }
+  79% { transform: translate(5px, -2px); clip-path: inset(66% 0 8% 0); }
+  80% { transform: translate(-3px, 0); clip-path: inset(25% 0 50% 0); }
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes ringScan {
+  0% { transform: scale(0.7); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+@keyframes tendrilSway {
+  0% { transform: rotate(-1.5deg) scale(1); }
+  100% { transform: rotate(1.5deg) scale(1.03); }
+}
+
+@keyframes chipFloat {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(5px, -6px); }
+  100% { transform: translate(-3px, -10px); }
+}
+
+@keyframes eyebrowBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}

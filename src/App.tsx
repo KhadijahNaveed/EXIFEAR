@@ -1,122 +1,69 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// Covers R8.7, R13.3, R13.4 — application shell with router and navigation
 
-function App() {
-  const [count, setCount] = useState(0)
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
+import { AppProvider, useAppContext } from './context/AppContext';
+import { SoundProvider } from './context/SoundContext';
+import { ReducedMotionProvider } from './context/ReducedMotionContext';
+import BottomNav from './components/layout/BottomNav';
+import SideNav from './components/layout/SideNav';
+import MuteToggle from './components/layout/MuteToggle';
+import RequirePhotos from './components/layout/RequirePhotos';
+import ExtractionRunner from './components/layout/ExtractionRunner';
+import GeocodeConsentNotice from './components/ui/GeocodeConsentNotice';
+
+import EntryScreen from './components/screens/EntryScreen';
+import GhostSpeaksScreen from './components/screens/GhostSpeaksScreen';
+import MapScreen from './components/screens/MapScreen';
+import PhotoGridScreen from './components/screens/PhotoGridScreen';
+import PhotoDetailScreen from './components/screens/PhotoDetailScreen';
+import BlindGhostScreen from './components/screens/BlindGhostScreen';
+import PreventionGuideScreen from './components/screens/PreventionGuideScreen';
+
+import './styles/global.css';
+
+export function AppShell(): React.ReactElement {
+  const { state } = useAppContext();
+  const showNav = state.photos.length > 0;
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      {showNav && <SideNav />}
+      <main
+        style={{
+          flex: 1,
+          paddingBottom: showNav ? '56px' : undefined, /* clear BottomNav on mobile */
+          position: 'relative',
+        }}
+      >
+        <Routes>
+          <Route path="/" element={<EntryScreen />} />
+          <Route path="/ghost-speaks" element={<RequirePhotos><GhostSpeaksScreen /></RequirePhotos>} />
+          <Route path="/map" element={<RequirePhotos><MapScreen /></RequirePhotos>} />
+          <Route path="/photos" element={<RequirePhotos><PhotoGridScreen /></RequirePhotos>} />
+          <Route path="/photos/:id" element={<RequirePhotos><PhotoDetailScreen /></RequirePhotos>} />
+          <Route path="/blind-ghost" element={<RequirePhotos><BlindGhostScreen /></RequirePhotos>} />
+          <Route path="/prevention" element={<PreventionGuideScreen />} />
+        </Routes>
+      </main>
+      <ExtractionRunner />
+      <GeocodeConsentNotice />
+      <MuteToggle />
+      {showNav && <BottomNav />}
+    </div>
+  );
 }
 
-export default App
+export default function App(): React.ReactElement {
+  return (
+    <AppProvider>
+      <SoundProvider>
+        <ReducedMotionProvider>
+          <BrowserRouter>
+            <AppShell />
+          </BrowserRouter>
+        </ReducedMotionProvider>
+      </SoundProvider>
+    </AppProvider>
+  );
+}

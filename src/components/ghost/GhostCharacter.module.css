@@ -1,0 +1,111 @@
+﻿/* Ghost: translucent sheet, soft inner glow, wavy hem. Motion over 2 px is gated on reduced motion. */
+
+.ghost {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 28px var(--color-glow-red-soft));
+}
+
+.floater {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.body {
+  display: block;
+  overflow: visible;
+}
+
+/* Gradient stops, driven by theme tokens */
+.bodyTop { stop-color: var(--color-bone); stop-opacity: 0.34; }
+.bodyBottom { stop-color: var(--color-spectral-purple); stop-opacity: 0.1; }
+.glowCore { stop-color: var(--color-accent-red); stop-opacity: 0.32; }
+.glowEdge { stop-color: var(--color-accent-red); stop-opacity: 0; }
+
+.sheet {
+  stroke: var(--color-bone);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+}
+
+.inner { stroke: none; }
+
+.hem {
+  fill: none;
+  stroke: var(--color-bone);
+  stroke-opacity: 0.45;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.fold {
+  fill: none;
+  stroke: var(--color-bone);
+  stroke-opacity: 0.12;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.eyeSlot {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+}
+
+/* Eyelid: sheet-coloured almond that slides down over the eye */
+.lid {
+  position: absolute;
+  inset: -6% -4%;
+  border-radius: 50%;
+  background: var(--color-charcoal);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+.blind .lid {
+  opacity: 1;
+  transform: scaleY(1);
+  transition:
+    transform var(--ghost-eye-close-ms, 1000ms) ease-in,
+    opacity var(--ghost-eye-close-ms, 1000ms) ease-in;
+}
+
+.still.blind .lid {
+  transform: scaleY(1);
+  transition: opacity var(--ghost-eye-close-ms, 1000ms) ease-in;
+}
+
+/* â”€â”€ Motion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+@media (prefers-reduced-motion: no-preference) {
+  .idle .floater,
+  .blind .floater {
+    animation: ghostFloat 3s ease-in-out infinite;
+  }
+
+  .speaking .floater {
+    animation: ghostFloat 2.2s ease-in-out infinite;
+  }
+
+  .speaking .hem {
+    animation: hemRipple 0.9s ease-in-out infinite alternate;
+  }
+}
+
+/* Sinusoidal vertical float, 8 px peak */
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hemRipple {
+  0% { transform: scaleY(1) translateX(-3px); }
+  100% { transform: scaleY(1.5) translateX(3px); }
+}
+
