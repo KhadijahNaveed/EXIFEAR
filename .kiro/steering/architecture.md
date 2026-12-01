@@ -1,4 +1,4 @@
-﻿# Architecture and Coding Standards
+# Architecture and Coding Standards
 
 ## Project Stack
 - React 18 with functional components and hooks only — no class components.
@@ -17,6 +17,7 @@ Nine modules own distinct concerns and must not cross-import each other directly
 | `storyEngine` | `src/modules/storyEngine.ts` | Pure functions only. No I/O, no React imports. |
 | `cleaner` | `src/modules/cleaner.ts` | Only uses Canvas API. Never calls fetch or exifr. |
 | `c2paInspector` | `src/modules/c2paInspector.ts` | Reads from exifr XMP output. No network calls. |
+| `geocoder` | `src/modules/geocoder.ts` | The only module allowed to fetch Google (Geocoding v4, lat/lng only, after consent). No React, no exifr. |
 | `soundSystem` | `src/modules/soundSystem.ts` | Wraps Web Audio API. No React imports. |
 | `sampleLoader` | `src/modules/sampleLoader.ts` | Uses Vite static asset imports. No exifr calls. |
 | `heicChecker` | `src/modules/heicChecker.ts` | Uses `createImageBitmap` probe only. |
@@ -32,15 +33,16 @@ src/
     ReducedMotionContext.tsx
   modules/                # Pure business logic, no React
   components/
-    layout/               # BottomNav, SideNav, FlashlightOverlay, MuteToggle
+    layout/               # BottomNav, SideNav, MuteToggle, RequirePhotos
+    landing/              # HeroSection, LeakDemo, HowItWorks, TrustSection, FinalCta
     screens/              # One file per screen
     map/                  # MapView, PhotoMarker, MarkerDetailPanel
-    ghost/                # GhostCharacter, StoryReveal
+    ghost/                # GhostCharacter, StoryReveal, GhostEye
     particles/            # ParticleCanvas
     ui/                   # Shared presentational components
   hooks/                  # Custom React hooks (useExtractor, useCleaner, etc.)
   styles/                 # theme.css, global.css, reduced-motion.css
-  assets/samples/         # 10 bundled sample JPEG files
+  assets/samples/         # 10 bundled sample JPEG files + sampleData.ts (synthetic records)
 ```
 
 ## Coding Rules
@@ -49,4 +51,4 @@ src/
 3. Never use `console.error` in production paths. Use the error action in the reducer instead.
 4. Import order: React → third-party → internal modules → styles.
 5. Component files export one default component. Utility exports use named exports.
-6. Magic numbers belong in `src/types/constants.ts` (e.g., `MAX_PHOTOS = 50`, `CLUSTER_RADIUS_M = 500`, `SPOTLIGHT_RADIUS_PX = 150`).
+6. Magic numbers belong in `src/types/constants.ts` (e.g., `MAX_PHOTOS = 50`, `CLUSTER_RADIUS_M = 500`, `EYE_PUPIL_MAX_OFFSET_PX = 8`).

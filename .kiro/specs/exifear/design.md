@@ -2,7 +2,7 @@
 
 ## Overview
 
-Exifear is a single-page application that runs entirely in the browser. Users upload personal photographs (or load ten bundled sample photos), and the app extracts EXIF metadata, narrates privacy findings through an animated ghost character, plots photo locations on an interactive Leaflet map, infers location roles (home/work) from GPS clusters, and lets users strip metadata with the Canvas API. No data leaves the device at any point except the OpenStreetMap tile requests that occur only after an explicit user acknowledgement.
+Exifear is a single-page application that runs entirely in the browser. Users upload personal photographs (or load ten bundled sample photos), and the app extracts EXIF metadata, narrates privacy findings through an animated ghost character, plots photo locations on an interactive Leaflet map, infers location roles (home/work) from GPS clusters, and lets users strip metadata with the Canvas API. Photos and metadata stay on the device. The only outbound requests are OpenStreetMap tile requests (after an explicit acknowledgement) and optional Google reverse-geocode lookups that send only latitude and longitude (after explicit consent).
 
 The app is built with React 18, Vite, and TypeScript. It uses `exifr` for EXIF extraction, `react-leaflet` with `Leaflet.markercluster` for maps, the Canvas API for metadata removal, the Web Audio API for horror sound effects, and CSS animations plus a Canvas 2D particle system for visual atmosphere.
 
@@ -60,7 +60,7 @@ GhostSpeaksScreen   ◄──────────────┐
   └─► PreventionGuideScreen ───────┘
 ```
 
-Navigation persists across screens via a bottom navigation bar (mobile, < 768 px) and a sidebar / top bar (desktop, ≥ 768 px).
+While at least one Photo is loaded, navigation persists across screens via a bottom navigation bar (mobile, < 768 px) and a side navigation bar (desktop, ≥ 768 px). While no Photos are loaded, both navigation bars are hidden: the Landing_Page is the only entry point, and it links directly to the Prevention Guide. Opening a photo screen URL with no Photos loaded redirects to `/`.
 
 ### Module Boundaries
 
@@ -68,15 +68,16 @@ Navigation persists across screens via a bottom navigation bar (mobile, < 768 px
 |---|---|---|
 | `extractor` | Calls `exifr.parse`, normalises output to `ExtractedMetadata` | `exifr` |
 | `inferenceEngine` | Clusters GPS coordinates, assigns time-window labels | none |
-| `storyEngine` | Selects template, substitutes values | none |
+| `storyEngine` | Selects template, substitutes values | none (receives an optional place lookup function) |
+| `placeNames` | Offline nearest-city lookup within 50 km | bundled `cities.json` (lazy `import()`) |
+| `geocoder` | Consent-gated Google Geocoding v4 reverse lookup; session cache. The only module that calls Google | `fetch` (no React, no exifr) |
 | `cleaner` | Canvas decode → redraw → `toBlob` pipeline | Canvas API |
 | `c2paInspector` | Reads XMP / C2PA fields from exifr output | `exifr` (XMP segment) |
 | `soundSystem` | AudioContext graph, named triggers, mute state | Web Audio API |
 | `sampleLoader` | `fetch` bundled JPEG assets, construct `Photo` objects | Vite asset imports |
 | `heicChecker` | Extension detection + `createImageBitmap` codec probe | Browser API |
 | `mapLayer` | React-Leaflet component tree, cluster group | `react-leaflet`, `leaflet.markercluster` |
-| `particleSystem` | Canvas 2D fog animation on entry screen | Canvas API |
-| `flashlightCursor` | CSS/Canvas cursor overlay at ≥ 1024 px | CSS custom property |
+| `particleSystem` | Layered Canvas 2D fog behind the Landing_Page | Canvas API |
 
 ---
 
@@ -90,12 +91,27 @@ Navigation persists across screens via a bottom navigation bar (mobile, < 768 px
     <SoundProvider>          // manages AudioContext lifecycle
       <ReducedMotionProvider>// reads prefers-reduced-motion
         <Router>
-          <EntryScreen>
-            <PrivacyBanner />
-            <FileDropZone />
-            <SamplePhotosButton />
-            <ParticleCanvas />       // fog effect
+          <EntryScreen>              // Landing_Page at "/"
+            <ParticleCanvas />       // layered fog, fixed behind all sections
+            <HeroSection>
+              <GhostEye />           // decorative, aria-hidden
+              <FileDropZone />
+              <SamplePhotosButton />
+            </HeroSection>
+            <LeakDemo>
+              <DemoDataBadge /> ×6   // one per value + the example inference
+            </LeakDemo>
+            <HowItWorks />
+            <TrustSection>
+              <PrivacyBanner />
+            </TrustSection>
+            <FinalCta>
+              <FileDropZone variant="compact" />
+              <SamplePhotosButton />
+            </FinalCta>
           </EntryScreen>
+          // Ghost Speaks, Map, Photo Grid, Photo Detail and Blind Ghost
+          // routes are each wrapped in <RequirePhotos> (redirects to "/").
           <GhostSpeaksScreen>
             <GhostCharacter />       // animated SVG ghost
             <StoryReveal />          // typewriter text reveal
@@ -129,9 +145,8 @@ Navigation persists across screens via a bottom navigation bar (mobile, < 768 px
             </PlatformTabs>
           </PreventionGuideScreen>
           <MuteToggle />             // visible on every screen
-          <BottomNav />              // < 768 px only
-          <SideNav />                // ≥ 768 px only
-          <FlashlightOverlay />      // ≥ 1024 px only
+          <BottomNav />              // < 768 px, only while Photos are loaded
+          <SideNav />                // ≥ 768 px, only while Photos are loaded
         </Router>
       </ReducedMotionProvider>
     </SoundProvider>
@@ -147,9 +162,51 @@ Navigation persists across screens via a bottom navigation bar (mobile, < 768 px
 
 **`<MapView>`** — wraps `react-leaflet` `MapContainer`. Defers rendering until the OSM notice has been dismissed. Uses `leaflet.markercluster` for automatic clustering of overlapping markers.
 
-**`<FlashlightOverlay>`** — a fixed `<div>` covering the viewport at z-index 999 on screens ≥ 1024 px. Its CSS `radial-gradient` mask is updated on `mousemove` via a CSS custom property `--cursor-x` / `--cursor-y`, creating the 150 px illuminated radius effect.
+**`<RequirePhotos>`** — a route wrapper in `components/layout/`. Renders its child screen when `state.photos.length > 0`; otherwise renders `<Navigate to="/" replace />`. The Prevention Guide is not wrapped, so it stays reachable with no Photos loaded.
 
-**`<ParticleCanvas>`** — a full-screen `<canvas>` on the entry screen that runs a `requestAnimationFrame` loop drawing translucent white ellipses drifting upward to simulate fog. Disabled entirely when `Reduced_Motion` is active.
+**`<ParticleCanvas>`** — a `position: fixed` full-viewport `<canvas>` behind the Landing_Page (z-index 0, `pointer-events: none`, `aria-hidden`). It draws three fog layers (far, mid, near) as soft radial-gradient puffs that drift continuously at different speeds and opacities (see Landing Page Design). Movement is scaled by frame delta so speed does not depend on refresh rate. The loop pauses while `document.hidden` is true. When `Reduced_Motion` is active it draws one static frame and never starts the loop.
+
+**`<GhostEye>`** — a decorative SVG eye in `components/ghost/`. Props: `size`, `glow: 'red' | 'dim'`, `tracking: boolean`. Always `aria-hidden="true"` and `focusable="false"`. With `tracking` on, a fine pointer (`matchMedia('(pointer: fine)')`) and no Reduced_Motion, the pupil follows `pointermove`, clamped to `EYE_PUPIL_MAX_OFFSET_PX` (8 px) and applied through `requestAnimationFrame`. It never covers or changes the visibility of other content. The `dim` variant can be reused for the photo-grid eye indicators (task 7.7).
+
+**`<DemoDataBadge>`** — a small inline label in `components/ui/` with the visible text "Demo Data". Used by `LeakDemo`, `MetadataTable` and inference displays whenever a value comes from sample data.
+
+**`<FileDropZone variant>`** — `'full'` (default) renders the drag-and-drop area with its hint; `'compact'` renders a single "Pick Photos" button. Both variants call the same `usePhotoUpload` hook, so picking, validation and navigation behave identically.
+
+---
+
+## Landing Page Design
+
+The Landing_Page is `EntryScreen` at `/`. It is one scrolling page with five `<section>` elements. The Hero holds the page's only `<h1>`; every other section has an `<h2>`. Section components live in `src/components/landing/`.
+
+| Section | Component | Content |
+|---|---|---|
+| Hero | `HeroSection` | `GhostEye` (tracking); title "EXIFEAR"; headline "Your photos are talking."; description "Exifear reads the hidden location, time and camera data in your photos, then helps you remove it."; `FileDropZone`; `SamplePhotosButton`; trust line "Your photos never leave your browser."; scroll cue linking to `#leak-demo` |
+| Leak Demo | `LeakDemo` | `SAMPLE_METADATA[0]` with its bundled image `sample_01.jpg`; rows for GPS coordinates, capture time, camera make, camera model and camera direction; the `DEMO_INFERENCE` line; a `DemoDataBadge` beside each of the six values |
+| How It Works | `HowItWorks` | Ordered list: 1. The Ghost Speaks (it tells you what your photos reveal); 2. The Map (it shows where your photos were taken); 3. Blind the Ghost (it removes the metadata and gives you clean copies) |
+| Trust | `TrustSection` | `PrivacyBanner`; the OpenStreetMap disclosure sentence from privacy rule 5; the cleaning caveat sentence from privacy rule 9 |
+| Final CTA | `FinalCta` | `FileDropZone variant="compact"`; `SamplePhotosButton`; link to `/prevention`; footer line |
+
+**Layout.** Content max width 960 px, centred. The Hero has `min-height: 100svh` and places both buttons within the first viewport at 375 × 667 and 1280 × 720. The Leak Demo uses two columns (image, metadata) at ≥ 768 px and stacks below that. There is no horizontal scroll at 375 px.
+
+**Sample data.** `src/assets/samples/sampleData.ts` exports `SAMPLE_METADATA` (ten synthetic records: file name, latitude, longitude, ISO 8601 timestamp, make, model, bearing) and `DEMO_INFERENCE` ("Inference: you may spend a large part of your weekday hours near this location."). It is plain data with no I/O, so `sampleLoader` and `LeakDemo` can both import it without crossing module boundaries. The `SampleRecord` type lives in `src/types/index.ts`.
+
+**Scroll reveal.** `src/hooks/useReveal.ts` uses `IntersectionObserver`. Content is visible by default. The hook sets `data-reveal="pending"` only when `IntersectionObserver` exists and Reduced_Motion is off, then sets `data-reveal="shown"` when the element enters the viewport. CSS hides only `[data-reveal="pending"]`. If the observer is unavailable or the script fails, nothing is hidden. Leak Demo rows reveal one after another, 150 ms apart.
+
+**Title.** "EXIFEAR" uses Creepster with a red `text-shadow` glow. An opacity-only flicker runs on an irregular 6 s cycle with no more than two dips per second. It is turned off under Reduced_Motion.
+
+**Fog layers.** Counts are halved below 768 px. Total puffs never exceed 60.
+
+| Layer | Puffs | Size (w × h px) | Opacity | Upward speed (px per 16.7 ms) | Sway |
+|---|---|---|---|---|---|
+| Far | 20 | 220–360 × 90–150 | 0.025–0.04, faint purple or green tint | 0.05–0.12 | ±0.10 px sine |
+| Mid | 16 | 140–260 × 60–110 | 0.04–0.06, white | 0.12–0.25 | ±0.15 px sine |
+| Near | 10 | 90–180 × 40–80 | 0.05–0.08, white | 0.25–0.40 | ±0.20 px sine |
+
+Puffs wrap to the bottom when they leave the top. The canvas is sized to `window.innerWidth × innerHeight × min(devicePixelRatio, 2)` and resized on `resize`.
+
+**Navigation gating.** `AppShell` renders `SideNav` and `BottomNav` only when `state.photos.length > 0`, and adds the 56 px bottom padding only when `BottomNav` is shown. `MuteToggle` stays on every screen. While no Photos are loaded, `PreventionGuideScreen` shows a "Back to start" link to `/`.
+
+**Fonts.** Fonts come from the `@fontsource/creepster`, `@fontsource/inter` (400, 500, 600) and `@fontsource/jetbrains-mono` (400, 500) npm packages, imported in `src/main.tsx`. Vite copies the `.woff2` files into `dist/assets`, so they load from the App's own origin. The fonts are licensed under SIL OFL 1.1. `theme.css` contains no `@import url(...)` to any remote host.
 
 ---
 
@@ -263,6 +320,7 @@ src/
 │   ├── extractor.ts            // exifr wrapper → ExtractedMetadata
 │   ├── inferenceEngine.ts      // GPS clustering + time-window labelling
 │   ├── storyEngine.ts          // template selection + substitution
+│   ├── placeNames.ts           // offline nearest-city lookup (bundled GeoNames data)
 │   ├── cleaner.ts              // Canvas clean pipeline
 │   ├── c2paInspector.ts        // XMP / C2PA field scan
 │   ├── soundSystem.ts          // Web Audio API graph
@@ -273,7 +331,14 @@ src/
 │   │   ├── BottomNav.tsx
 │   │   ├── SideNav.tsx
 │   │   ├── MuteToggle.tsx
-│   │   └── FlashlightOverlay.tsx
+│   │   ├── RequirePhotos.tsx   // route guard: redirect to "/" when no photos
+│   │   └── navLinks.ts
+│   ├── landing/
+│   │   ├── HeroSection.tsx
+│   │   ├── LeakDemo.tsx
+│   │   ├── HowItWorks.tsx
+│   │   ├── TrustSection.tsx
+│   │   └── FinalCta.tsx
 │   ├── screens/
 │   │   ├── EntryScreen.tsx
 │   │   ├── GhostSpeaksScreen.tsx
@@ -283,13 +348,13 @@ src/
 │   │   ├── BlindGhostScreen.tsx
 │   │   └── PreventionGuideScreen.tsx
 │   ├── ghost/
-│   │   └── GhostCharacter.tsx
+│   │   ├── GhostCharacter.tsx
+│   │   └── GhostEye.tsx        // decorative eye (landing + photo grid)
 │   ├── map/
 │   │   ├── MapView.tsx
 │   │   ├── PhotoMarker.tsx
 │   │   └── MarkerDetailPanel.tsx
 │   ├── photo/
-│   │   ├── FileDropZone.tsx
 │   │   ├── PhotoThumbnail.tsx
 │   │   ├── MetadataTable.tsx
 │   │   ├── AiFingerprintBadge.tsx
@@ -299,17 +364,24 @@ src/
 │   └── ui/
 │       ├── OsmNoticeModal.tsx
 │       ├── PrivacyBanner.tsx
+│       ├── FileDropZone.tsx    // 'full' and 'compact' variants
+│       ├── SamplePhotosButton.tsx
+│       ├── DemoDataBadge.tsx
 │       └── PlatformTabs.tsx
 ├── hooks/
 │   ├── useExtraction.ts
 │   ├── useInference.ts
 │   ├── useStory.ts
-│   └── useCleaner.ts
+│   ├── useCleaner.ts
+│   ├── usePhotoUpload.ts      // shared by both FileDropZone variants
+│   └── useReveal.ts           // progressive scroll reveal
 ├── assets/
 │   └── samples/               // 10 × synthetic JPEG files
+│       ├── sampleData.ts      // SAMPLE_METADATA + DEMO_INFERENCE
+│       └── README.md          // documents the synthetic coordinates
 ├── styles/
 │   ├── global.css
-│   ├── theme.css              // CSS custom properties: colours, radii
+│   ├── theme.css              // CSS custom properties: colours, radii (no remote @import)
 │   └── reduced-motion.css
 └── types/
     └── index.ts               // all shared TypeScript types
@@ -415,6 +487,20 @@ a = sin²(Δφ/2) + cos(φ₁)·cos(φ₂)·sin²(Δλ/2)
 d = 2R·arcsin(√a)
 ```
 
+### Offline place names (placeNames.ts)
+
+`src/assets/places/cities.json` (GeoNames, CC BY 4.0, population >= 100k, about 170 KB) is loaded lazily with `import()` through `loadPlaces()`; `nearestPlace(gps)` returns `undefined` until it is loaded. Cities are indexed in a 1-degree lat/lng grid; a lookup checks neighbouring cells with a local Haversine and returns the nearest city within `PLACE_MAX_DISTANCE_KM` (50). `storyEngine` never imports it: callers pass `nearestPlace` as an optional `places` argument. This lookup is local. It is the fallback when the Google lookup below is declined, unconfigured or fails.
+
+### Reverse geocoding (geocoder.ts, R16)
+
+- **Endpoint.** `GET https://geocode.googleapis.com/v4/geocode/location/{lat},{lng}` (Geocoding API v4, not the legacy v3 URL). The key (`key=`), field mask (`fields=results.formattedAddress,results.addressComponents,results.types,results.granularity`) and `languageCode=en` are query parameters, so the browser sends a simple GET with no custom headers and no CORS preflight. No body. Only the coordinates, rounded to 5 decimals, identify the photo; no file name, time or camera data is sent.
+- **Consent.** `AppState.geocodeConsent` is `'unknown' | 'granted' | 'denied'`. `GeocodeConsentNotice` (rendered by `AppShell`) appears when it is `'unknown'`, photos are loaded and at least one has GPS. "Reveal place names" dispatches `GEOCODE_CONSENT granted`; "Keep it offline" dispatches `denied`. `useGeocoding` (mounted in `ExtractionRunner`) makes no request until `'granted'`. The Landing_Page and Leak Demo never call Google.
+- **Cache.** `Map<roundedLatLng, Promise<GeocodeResult>>` per session: identical coordinates share one in-flight request and are never requested twice. `success` and `no_results` stay cached; `error` and `timeout` are evicted so a retry works. `clearGeocodeCache()` empties it. Concurrency is `GEOCODE_CONCURRENCY` (2).
+- **States.** `GeocodeResult.status` is `success | no_results | error | timeout | unconfigured`; `Photo.geocode` also holds `{ status: 'loading' }` while pending. `label` is built only from returned fields: landmark/POI component, else "route, neighbourhood", else "city, region", else country, else `formattedAddress`. `timeout` follows `GEOCODE_TIMEOUT_MS` (8000). `error` carries Google's `status` and `message` from the error JSON when present.
+- **Display.** `MetadataTable` always shows the coordinates. Success shows the label, address and "via Google Maps". Error, timeout, unconfigured, denied or not-requested fall back to the offline city line. `storyEngine` uses a successful `geocode.label` first, then the offline place, then coordinates.
+- **Key handling.** `VITE_GOOGLE_MAPS_API_KEY` comes from `.env.local` (git-ignored; `.env.example` is committed empty). A `VITE_` variable is embedded in the client bundle by design, so restrict the key in Google Cloud Console (HTTP referrer and API restriction). Without a key the status is `unconfigured` and nothing is fetched.
+- **Demo key limitation.** Google's Maps Demo Key page lists Geocoding v4 only for forward and place geocoding. Whether reverse lookups work with it is unverified. If Google refuses, the real status and message are shown (for example "Google refused the lookup: PERMISSION_DENIED – ..."); the app never fakes a result and never falls back to another API.
+
 ### 4. Story Template Selection (storyEngine.ts)
 
 ```
@@ -501,24 +587,27 @@ function inspectAiFingerprint(metadata: ExtractedMetadata): AiFingerprintResult 
 ### 7. Sound System (soundSystem.ts)
 
 ```
-AudioContext is created lazily on the first user gesture to satisfy the
-browser autoplay policy.
+All sounds are synthesised with the Web Audio API in src/modules/soundSystem.ts.
+There are no audio files and no network requests.
 
-Mute state is implemented as a master GainNode (gain = 0.0 when muted,
-1.0 when unmuted) placed between all source nodes and AudioContext.destination.
+AudioContext is created lazily in initAudio(), called from the MuteToggle click
+(a user gesture), so the autoplay policy is satisfied. Default: isMuted = true,
+so no AudioContext exists until the first unmute.
 
-Sound triggers and their corresponding audio files:
-  - 'entry_load'       → assets/sounds/entry-creak.mp3
-  - 'gps_hover'        → assets/sounds/ghost-whisper.mp3
-  - 'analysis_done'    → assets/sounds/thunder-rumble.mp3
+SoundContext follows isMuted. Unmute: resume, ramp the master GainNode to
+SOUND_MASTER_GAIN over ~0.3 s, start startAmbience() and play 'entry_load'
+once per session. Mute: ramp to 0, then stop the ambience and suspend the context.
 
-Each trigger calls:
-  1. audioCtx.createBufferSource() with the pre-decoded AudioBuffer
-  2. sourceNode.connect(masterGain) → masterGain.connect(audioCtx.destination)
-  3. sourceNode.start()
-
-AudioBuffers are decoded once at startup (after first gesture) and cached.
-Default state: isMuted = true (masterGain.gain.value = 0.0).
+Bus: a per-AudioContext ConvolverNode (generated 3 s stereo decaying-noise impulse)
+with wet/dry sends, then a DynamicsCompressorNode limiter, then the master gain.
+Ambience (about -10.5 dBFS, 3 s fade-in): dissonant 110-440 Hz pad (minor second,
+tritone, detune beating, breathing 400-1800 Hz lowpass), quiet 55 Hz sub, band-limited
+wind, a 55 BPM heartbeat that fades in over 25 s and out over 20 s, and a random
+distant event every 7-16 s (metal scrape, reversed whisper, detuned music box),
+never the same twice in a row. The stop function clears all timers and nodes.
+Cues: 'entry_load' = stick-slip door creak then reverberant boom (~2.5 s),
+'gps_hover' = two-formant breathy whisper, random pan (~0.7 s), 'analysis_done' =
+deep hit plus rising dissonant saw swell (~3 s). Tunables live in constants.ts.
 ```
 
 ---
@@ -539,6 +628,14 @@ Default state: isMuted = true (masterGain.gain.value = 0.0).
 | C2PA parse failure | "AI fingerprint inspection could not be completed" notice on photo detail |
 | `AudioContext` creation blocked | Sound silently unavailable; mute toggle remains visible but inert |
 | OpenStreetMap tiles unavailable | Leaflet shows blank tile placeholders; map panning/zooming still works |
+| Bundled font fails to load | Browser uses the fallback stack (`serif`, `system-ui`, `monospace`); no external request is made |
+| Leak Demo sample image fails to load | Metadata rows and badges still render; the image area shows its alt text "Sample photo (synthetic)" |
+| Photo screen URL opened with no Photos loaded | `RequirePhotos` redirects to `/` |
+| Google key missing | Status `unconfigured`; no request; offline city line shown |
+| Google returns no result | Status `no_results`; "Google found no address for this spot."; coordinates still shown |
+| Google returns an error (403, 400, 429 ...) | Status `error` with Google's `status` and `message`; "Place name unavailable" plus reason; offline city line shown; not cached |
+| Google request times out (8 s) or network fails | Status `timeout` or `error`; same fallback; not cached |
+| Geocode consent declined | No request is made; offline city line only |
 
 ---
 
@@ -553,6 +650,13 @@ Focus areas for unit tests:
 - `storyEngine`: tie-breaking is deterministic, all 8 required templates are present, every placeholder is substituted.
 - `extractor`: absent fields → `undefined` in `ExtractedMetadata`; corrupt EXIF → non-fatal warning only.
 - `c2paInspector`: each AI tool name pattern matches; `c2pa:claim` present triggers detection regardless of other fields.
+
+Landing and shell tests (Vitest + Testing Library):
+- `AppShell`: `SideNav` and `BottomNav` are absent with no Photos and present with one or more; `RequirePhotos` redirects to `/`.
+- `EntryScreen`: the five sections render in order, there is exactly one `<h1>`, and all sections are in the document and visible without any pointer event.
+- `LeakDemo`: a "Demo Data" badge sits beside each of the six values, and the inference text starts with "Inference:".
+- `useReveal`: content stays visible when `IntersectionObserver` is undefined and when Reduced_Motion is on.
+- Asset audit: `index.html` and every file in `src/styles/` contain no `http://` or `https://` URL; after `npm run build`, `dist/` contains no `fonts.googleapis.com` or `fonts.gstatic.com` reference.
 
 ### Property Tests (fast-check)
 
@@ -570,6 +674,7 @@ Integration tests cover:
 - OSM notice appears before first tile load; tiles load after dismissal.
 - Mute toggle persists across screen transitions.
 - Sample photos load and show "Demo Data" indicator on every metadata field.
+- The Landing_Page makes no network request to any host other than the App's own origin.
 
 PBT is applicable here because the core modules (`inferenceEngine`, `storyEngine`, `extractor` normalisation, `c2paInspector`, `cleaner`) are pure functions or near-pure with well-defined input/output shapes, and their input spaces are large enough that property testing will find edge cases example tests would miss.
 

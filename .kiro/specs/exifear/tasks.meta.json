@@ -74,6 +74,836 @@
         "chatSessionId": "sess_398d75d1-9c50-49b0-ac4d-4bfd51bacee9",
         "timestamp": 1795633242799
       }
+    ],
+    "2.3 Implement responsive navigation shell": [
+      {
+        "executionId": "74138584-d251-4c2c-a4d6-005b52540c01",
+        "chatSessionId": "sess_aa9fa804-0fa1-4ff8-a70e-6a9d2749ec89",
+        "timestamp": 1795707126825
+      },
+      {
+        "executionId": "74138584-d251-4c2c-a4d6-005b52540c01",
+        "chatSessionId": "sess_aa9fa804-0fa1-4ff8-a70e-6a9d2749ec89",
+        "timestamp": 1795707424951
+      }
+    ],
+    "2.4 Implement entry screen with privacy banner and fog particle effect": [
+      {
+        "executionId": "76059975-219b-4c24-8ecf-e308fdf77599",
+        "chatSessionId": "sess_97e84688-5e51-4242-a946-abe26cb28e7b",
+        "timestamp": 1795707852772
+      },
+      {
+        "executionId": "76059975-219b-4c24-8ecf-e308fdf77599",
+        "chatSessionId": "sess_97e84688-5e51-4242-a946-abe26cb28e7b",
+        "timestamp": 1795708124833
+      }
+    ],
+    "2.5 Implement flashlight cursor overlay": [
+      {
+        "executionId": "497bc76e-a387-4b0a-a110-5b9259aef813",
+        "chatSessionId": "sess_05423c48-7fb2-4afb-bf86-a8992dd7416f",
+        "timestamp": 1795708166992
+      },
+      {
+        "executionId": "497bc76e-a387-4b0a-a110-5b9259aef813",
+        "chatSessionId": "sess_05423c48-7fb2-4afb-bf86-a8992dd7416f",
+        "timestamp": 1795708309960
+      }
+    ],
+    "2. Implement app shell, design tokens, and global styles": [
+      {
+        "executionId": "497bc76e-a387-4b0a-a110-5b9259aef813",
+        "chatSessionId": "sess_05423c48-7fb2-4afb-bf86-a8992dd7416f",
+        "timestamp": 1795708310073
+      }
+    ],
+    "3. Checkpoint — visual shell": [
+      {
+        "executionId": "7e42d0b0-1fd5-4592-ae6b-6ff0a6ef7a61",
+        "chatSessionId": "sess_ceb16669-545d-4844-b807-3dc97765819e",
+        "timestamp": 1795708371936
+      },
+      {
+        "executionId": "7e42d0b0-1fd5-4592-ae6b-6ff0a6ef7a61",
+        "chatSessionId": "sess_ceb16669-545d-4844-b807-3dc97765819e",
+        "timestamp": 1795708612589
+      }
+    ],
+    "4.1 Implement file validation logic (pure module)": [
+      {
+        "executionId": "8717a8ee-3c70-4aae-acd8-398273fc746a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795708670981
+      },
+      {
+        "executionId": "cc906be3-d325-462f-a33b-1f2960e599d0",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795750222500
+      }
+    ],
+    "4.4 Implement EXIF extractor module": [
+      {
+        "executionId": "8717a8ee-3c70-4aae-acd8-398273fc746a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795708675369
+      },
+      {
+        "executionId": "cc906be3-d325-462f-a33b-1f2960e599d0",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795750109891
+      },
+      {
+        "executionId": "cc906be3-d325-462f-a33b-1f2960e599d0",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795750222583
+      },
+      {
+        "executionId": "2cbf5597-ba7c-41d1-874b-b16a0e10ab68",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795751080174
+      }
+    ],
+    "4.7 Implement HEIC format checker": [
+      {
+        "executionId": "8717a8ee-3c70-4aae-acd8-398273fc746a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795708681643
+      },
+      {
+        "executionId": "cc906be3-d325-462f-a33b-1f2960e599d0",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795750109976
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409246
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761453016
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761928059
+      }
+    ],
+    "4.9 Implement sample photos loader": [
+      {
+        "executionId": "8717a8ee-3c70-4aae-acd8-398273fc746a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795708687152
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409395
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761453595
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761928580
+      }
+    ],
+    "4.3 Implement `FileDropZone` component": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409123
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762511138
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762806001
+      }
+    ],
+    "4.6 Implement `useExtraction` custom hook": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409186
+      },
+      {
+        "executionId": "fecb1330-8420-4873-826b-d1607a49f92b",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795773960149
+      },
+      {
+        "executionId": "67ee1e32-9d05-416e-913e-1da2045e3df3",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795775564063
+      }
+    ],
+    "4.8 Integrate HEIC checker into upload pipeline": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409327
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762820741
+      },
+      {
+        "executionId": "887cc0d0-44f1-4eb3-8de3-da36f88719fa",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795763326287
+      }
+    ],
+    "4.11 Implement `SamplePhotosButton` and \"Demo Data\" indicator": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409468
+      },
+      {
+        "executionId": "fecb1330-8420-4873-826b-d1607a49f92b",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795773720083
+      },
+      {
+        "executionId": "fecb1330-8420-4873-826b-d1607a49f92b",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795773946400
+      }
+    ],
+    "4.12 Implement `MetadataTable` component with absent-field indicators": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409512
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762511252
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762807103
+      }
+    ],
+    "5. Checkpoint — metadata engine": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409570
+      }
+    ],
+    "19.1 Remove FlashlightOverlay completely": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409655
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761454309
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761930014
+      }
+    ],
+    "19.2 Bundle fonts locally": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409743
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761455861
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761930562
+      }
+    ],
+    "19.3 Hide navigation until photos are loaded": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409792
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761941174
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762495959
+      }
+    ],
+    "19.4 Rework `ParticleCanvas` into layered cinematic fog": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409843
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761455930
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761931097
+      }
+    ],
+    "19.5 Create `DemoDataBadge` and the `--color-text-secondary` token": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761409924
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761941473
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762496753
+      }
+    ],
+    "19.6 Create the decorative `GhostEye` component": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410010
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761941962
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762496928
+      }
+    ],
+    "19.7 Implement `HeroSection` and `LeakDemo`": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410087
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762511322
+      },
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795762807211
+      }
+    ],
+    "19.8 Implement `HowItWorks`, `TrustSection` and `FinalCta`": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410155
+      },
+      {
+        "executionId": "fecb1330-8420-4873-826b-d1607a49f92b",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795773720833
+      },
+      {
+        "executionId": "fecb1330-8420-4873-826b-d1607a49f92b",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795773947180
+      }
+    ],
+    "19.9 Compose `EntryScreen` as the five-section landing page": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410226
+      },
+      {
+        "executionId": "fecb1330-8420-4873-826b-d1607a49f92b",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795773960058
+      },
+      {
+        "executionId": "67ee1e32-9d05-416e-913e-1da2045e3df3",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795775563828
+      }
+    ],
+    "20. Checkpoint — landing page": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410310
+      }
+    ],
+    "6.1 Implement Haversine distance utility and GPS clustering": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410387
+      },
+      {
+        "executionId": "67ee1e32-9d05-416e-913e-1da2045e3df3",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795775573626
+      },
+      {
+        "executionId": "67ee1e32-9d05-416e-913e-1da2045e3df3",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795775702011
+      }
+    ],
+    "6.5 Implement `useInference` hook": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410446
+      },
+      {
+        "executionId": "0a31827c-4e50-435b-b5e9-6a0b8448c9f9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795781515614
+      },
+      {
+        "executionId": "0a31827c-4e50-435b-b5e9-6a0b8448c9f9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795781654285
+      }
+    ],
+    "7.1 Define story templates (≥ 8) and implement template selection": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410536
+      },
+      {
+        "executionId": "538808f6-8cdf-40dd-8524-b5d5fd7d4e4f",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795776048448
+      },
+      {
+        "executionId": "538808f6-8cdf-40dd-8524-b5d5fd7d4e4f",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795776192227
+      }
+    ],
+    "7.3 Implement placeholder substitution": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410638
+      },
+      {
+        "executionId": "3961cd4c-7b1b-413f-b6a9-79f1f026d59c",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795776363273
+      },
+      {
+        "executionId": "3961cd4c-7b1b-413f-b6a9-79f1f026d59c",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795776482557
+      }
+    ],
+    "7.5 Implement `useStory` hook": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410710
+      },
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796106756915
+      },
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796107955062
+      }
+    ],
+    "7.6 Implement `GhostCharacter` SVG component and `GhostSpeaksScreen`": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410774
+      },
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796108854950
+      },
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796109850947
+      }
+    ],
+    "7.7 Implement photo grid with glowing-eye indicators": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410855
+      },
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796109892951
+      },
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796110324910
+      }
+    ],
+    "8. Checkpoint — ghost intelligence": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761410957
+      }
+    ],
+    "9.1 Implement OSM notice modal": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411046
+      },
+      {
+        "executionId": "16b40924-c9ae-4e8f-9a6b-f04f20ea700e",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796111152137
+      },
+      {
+        "executionId": "c9588152-4564-45af-a3f8-6ec7b5151dc9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796115500963
+      }
+    ],
+    "9.2 Implement `MapView` with clustering": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411146
+      }
+    ],
+    "9.3 Implement `PhotoMarker` and `MarkerDetailPanel`": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411252
+      }
+    ],
+    "9.4 Implement `PhotoDetailScreen`": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411337
+      },
+      {
+        "executionId": "c9588152-4564-45af-a3f8-6ec7b5151dc9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796115518640
+      },
+      {
+        "executionId": "c9588152-4564-45af-a3f8-6ec7b5151dc9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796115725820
+      }
+    ],
+    "9.5 Wire map trigger sound": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411425
+      }
+    ],
+    "10. Checkpoint — map and details": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411537
+      }
+    ],
+    "11.1 Implement `cleaner` module": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411601
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796118225217
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796118489536
+      }
+    ],
+    "11.4 Implement `useCleaner` hook": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411666
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796118489709
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796118728769
+      }
+    ],
+    "11.5 Implement `BlindGhostScreen` with individual and bulk clean UI": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411742
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796118729261
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796119065638
+      }
+    ],
+    "11.6 Wire ghost eye-closing animation on successful clean": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411831
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796119066006
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796119294728
+      }
+    ],
+    "12. Checkpoint — Blind the Ghost": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411871
+      }
+    ],
+    "13.1 Implement `PlatformTabs` with Android and iPhone steps": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411907
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796117932946
+      },
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796118191982
+      }
+    ],
+    "13.2 Verify no device permission requests are made": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761411956
+      }
+    ],
+    "13.3 Ensure Prevention Guide is reachable within 2 taps from any screen": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412022
+      }
+    ],
+    "14. Checkpoint — Prevention Guide": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412074
+      }
+    ],
+    "15.1 Implement `c2paInspector` module": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412124
+      }
+    ],
+    "15.3 Implement `AiFingerprintBadge` component and wire inspection into pipeline": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412172
+      }
+    ],
+    "16. Checkpoint — C2PA inspection": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412215
+      }
+    ],
+    "17.1 Verify zero TypeScript type errors on `vite build`": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412275
+      }
+    ],
+    "17.2 Audit for unhandled promise rejections and `console.error` output": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412336
+      }
+    ],
+    "17.3 Add Netlify / Vercel deployment config": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412392
+      }
+    ],
+    "17.4 Run all property tests and confirm all pass": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412438
+      }
+    ],
+    "18. Final checkpoint — ship": [
+      {
+        "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795761412486
+      }
+    ],
+    "19. Build the five-section landing page": [
+      {
+        "executionId": "67ee1e32-9d05-416e-913e-1da2045e3df3",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795775563929
+      }
+    ],
+    "4. Implement file upload, validation, and EXIF extraction": [
+      {
+        "executionId": "67ee1e32-9d05-416e-913e-1da2045e3df3",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795775564160
+      }
+    ],
+    "7.8 Add offline place-name lookup": [
+      {
+        "executionId": "0a31827c-4e50-435b-b5e9-6a0b8448c9f9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795781064563
+      },
+      {
+        "executionId": "0a31827c-4e50-435b-b5e9-6a0b8448c9f9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795781515502
+      }
+    ],
+    "6. Implement inference engine": [
+      {
+        "executionId": "0a31827c-4e50-435b-b5e9-6a0b8448c9f9",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795781654411
+      }
+    ],
+    "7.9 Add Google Geocoding API v4 reverse geocoding": [
+      {
+        "executionId": "f835629c-e471-45be-89ac-f3bf5f24d145",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795882535951
+      },
+      {
+        "executionId": "f835629c-e471-45be-89ac-f3bf5f24d145",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1795883138951
+      }
+    ],
+    "7.10 Generate horror sounds with Web Audio and wire the mute toggle": [
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796108099846
+      },
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796108738840
+      }
+    ],
+    "7. Implement story engine and ghost narration": [
+      {
+        "executionId": "69d7e1cb-a3a8-4926-bf6c-9ee62c4eec55",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796110325093
+      }
+    ],
+    "11. Implement Canvas metadata cleaning pipeline": [
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796119294824
+      }
+    ],
+    "7.11 Make the synthesised sounds genuinely horrifying": [
+      {
+        "executionId": "8fcba85c-675e-471d-89de-d5c3e36a6218",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796119362705
+      },
+      {
+        "executionId": "a3e873c8-01d5-46fc-af31-6283f5e24885",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796121987478
+      }
     ]
   }
 }
