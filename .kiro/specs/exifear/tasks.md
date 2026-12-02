@@ -239,6 +239,10 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - Delete the unused Vite/React template assets (`public/icons.svg`, `src/assets/vite.svg`, `src/assets/react.svg`) after confirming nothing references them
     - _Requirements: R8.1_
 
+  - [x] 19.12 Credit the team in the landing footer
+    - Add "Created by Khadijah Naveed & Tehreem Noor" to the `FinalCta` footer, styled to match the theme and readable (4.5:1)
+    - _Requirements: R15.10_
+
 - [ ] 20. Checkpoint — landing page
   - Confirm the flashlight code is gone, fonts load from the app's origin, navigation is hidden until photos load, the fog is layered and text stays legible, and all five sections render with Demo Data labels. Ensure `npm run build` and `npm test` pass. Ask the user if any questions arise.
 

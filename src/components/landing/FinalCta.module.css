@@ -60,6 +60,13 @@
   background: var(--color-ink-glass);
 }
 
+.credit {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  color: var(--color-bone);
+  text-shadow: 0 0 12px var(--color-glow-red);
+}
+
 .attribution {
   display: block;
   margin-top: 0.5rem;

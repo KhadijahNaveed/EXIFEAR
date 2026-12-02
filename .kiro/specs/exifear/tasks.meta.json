@@ -1036,6 +1036,18 @@
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1796194943776
       }
+    ],
+    "19.12 Credit the team in the landing footer": [
+      {
+        "executionId": "fc8eed27-8303-44a0-8ce6-213fb011b7dc",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796195462051
+      },
+      {
+        "executionId": "fc8eed27-8303-44a0-8ce6-213fb011b7dc",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796195542387
+      }
     ]
   }
 }

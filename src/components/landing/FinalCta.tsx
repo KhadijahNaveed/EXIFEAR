@@ -26,6 +26,7 @@ export default function FinalCta() {
         </Link>
       </div>
       <footer className={styles.footer}>
+        <p className={styles.credit}>Created by Khadijah Naveed &amp; Tehreem Noor</p>
         EXIFEAR · Built for Kiroween 2026 · Your photos are processed locally in your browser.
         <small className={styles.attribution}>Place names © GeoNames (CC BY 4.0)</small>
       </footer>

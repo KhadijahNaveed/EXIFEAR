@@ -64,6 +64,14 @@ describe('landing sections', () => {
     expect(screen.getByText("You'll be asked before the map loads.")).toBeTruthy();
   });
 
+  it('credits the team in the footer', () => {
+    const { container } = renderAll();
+    const footer = container.querySelector('footer') as HTMLElement;
+    expect(
+      within(footer).getByText('Created by Khadijah Naveed & Tehreem Noor'),
+    ).toBeTruthy();
+  });
+
   it('final CTA has both buttons and the prevention link', () => {
     renderAll();
     expect(screen.getByRole('button', { name: 'Pick Photos' })).toBeTruthy();
