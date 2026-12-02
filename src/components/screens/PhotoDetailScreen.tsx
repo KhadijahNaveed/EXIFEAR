@@ -6,6 +6,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppContext } from '../../context/AppContext';
 import { DETAIL_EYE_SIZE_PX, MIN_CLUSTER_PHOTOS } from '../../types/constants';
 import GhostEye from '../ghost/GhostEye';
+import AiFingerprintBadge from '../photo/AiFingerprintBadge';
 import MetadataTable from '../photo/MetadataTable';
 import ParticleCanvas from '../particles/ParticleCanvas';
 import DemoDataBadge from '../ui/DemoDataBadge';
@@ -123,7 +124,15 @@ export default function PhotoDetailScreen(): React.ReactElement {
 
             {body}
 
-            <p className={styles.note}>AI fingerprint check: not run</p>
+            <section aria-labelledby="ai-fingerprint-heading" className={styles.aiSection}>
+              <h2 id="ai-fingerprint-heading" className={styles.sectionTitle}>
+                AI fingerprint
+              </h2>
+              <AiFingerprintBadge
+                result={state.aiFingerprintResults[photo.id]}
+                isDemo={isSampleSession}
+              />
+            </section>
 
             {labels.length > 0 && (
               <ul className={styles.inferences} aria-label="Inferences">

@@ -1,0 +1,126 @@
+/* AiFingerprintBadge: crimson panel when detected, muted otherwise. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+}
+
+.detected {
+  background:
+    linear-gradient(90deg, var(--color-glow-red-soft), var(--color-glow-red-faint)),
+    var(--color-surface);
+  border: 1px solid var(--color-accent-red);
+  border-left-width: 4px;
+  color: var(--color-bone);
+}
+
+.error {
+  border-color: var(--color-crimson-line);
+}
+
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-accent-red-text);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.eye {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.fields {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field {
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.fieldName {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-bone);
+}
+
+.fieldValue {
+  color: var(--color-text-primary);
+}
+
+.toggle {
+  margin-left: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  background: none;
+  border: 0;
+  color: var(--color-accent-red-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-accent-red-text);
+  outline-offset: 2px;
+}
+
+.reason {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.disclosure {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pillDetected {
+  background: var(--color-glow-red-soft);
+  border: 1px solid var(--color-accent-red);
+  color: var(--color-accent-red-text);
+}
+
+.pillError {
+  background: var(--color-surface);
+  border: var(--border-subtle);
+  color: var(--color-text-secondary);
+}

@@ -1,5 +1,5 @@
-// Covers R1.4: OpenStreetMap disclosure
-import { describe, it, expect, beforeAll, afterEach } from 'vitest';
+// Covers R5.1, R5.2, R5.4, R5.5, R1.4: Google map
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, act, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { AppProvider, useAppContext } from '../../context/AppContext';
@@ -7,6 +7,19 @@ import { ReducedMotionProvider } from '../../context/ReducedMotionContext';
 import { SoundProvider } from '../../context/SoundContext';
 import type { Action, Photo } from '../../types';
 import MapScreen from './MapScreen';
+
+vi.mock('../../hooks/usePlacesReady', () => ({ usePlacesReady: () => false }));
+vi.mock('../map/MapView', () => ({
+  default: ({ onSelectPhoto, photos }: { onSelectPhoto: (id: string) => void; photos: Photo[] }) => (
+    <div data-testid="map-view">
+      {photos.map((p) => (
+        <button key={p.id} type="button" onClick={() => onSelectPhoto(p.id)}>
+          {`select ${p.id}`}
+        </button>
+      ))}
+    </div>
+  ),
+}));
 
 function stubMatchMedia(): void {
   window.matchMedia = ((query: string) => ({
@@ -75,8 +88,9 @@ describe('MapScreen', () => {
     dispatch({ type: 'PHOTOS_LOADED', photos: [makePhoto('a', true)] });
     expect(screen.getByRole('heading', { name: 'Where your photos have been' })).toBeTruthy();
     expect(screen.getByRole('dialog')).toBeTruthy();
-    expect(screen.getByText(/Map tiles are fetched from OpenStreetMap\./)).toBeTruthy();
+    expect(screen.getByText(/The map is loaded from Google Maps\./)).toBeTruthy();
     expect(screen.queryByTestId('map-mount')).toBeNull();
+    expect(screen.queryByTestId('map-view')).toBeNull();
     expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
   });
 
@@ -85,6 +99,7 @@ describe('MapScreen', () => {
     dispatch({ type: 'PHOTOS_LOADED', photos: [makePhoto('a', true)] });
     fireEvent.click(screen.getByRole('button', { name: 'I understand' }));
     expect(screen.getByTestId('map-mount')).toBeTruthy();
+    expect(screen.getByTestId('map-view')).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
@@ -108,6 +123,22 @@ describe('MapScreen', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByText('No location data was found in your photos.')).toBeTruthy();
     expect(screen.getByRole('link').getAttribute('href')).toBe('/photos');
+  });
+
+  it('opens, replaces and closes the marker detail panel', () => {
+    renderScreen();
+    dispatch(
+      { type: 'PHOTOS_LOADED', photos: [makePhoto('a', true), makePhoto('b', true)] },
+      { type: 'OSM_NOTICE_ACK' },
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'select a' }));
+    expect(screen.getByRole('heading', { name: 'a.jpg' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'select b' }));
+    expect(screen.getByRole('heading', { name: 'b.jpg' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'a.jpg' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('requires acknowledgement again after RESET', () => {

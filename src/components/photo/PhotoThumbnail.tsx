@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { useSoundContext } from '../../context/SoundContext';
 import { usePlacesReady } from '../../hooks/usePlacesReady';
 import { nearestPlace } from '../../modules/placeNames';
-import type { Photo } from '../../types';
+import type { AiFingerprintResult, Photo } from '../../types';
 import {
   GPS_HOVER_THROTTLE_MS,
   GRID_EYE_SIZE_PX,
@@ -15,11 +15,14 @@ import {
 import GhostEye from '../ghost/GhostEye';
 import DemoDataBadge from '../ui/DemoDataBadge';
 
+import AiFingerprintBadge from './AiFingerprintBadge';
+
 import styles from './PhotoThumbnail.module.css';
 
 export interface PhotoThumbnailProps {
   photo: Photo;
   isDemo?: boolean;
+  aiFingerprint?: AiFingerprintResult;
 }
 
 const DATE_FORMAT = new Intl.DateTimeFormat(undefined, {
@@ -31,6 +34,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat(undefined, {
 export default function PhotoThumbnail({
   photo,
   isDemo = false,
+  aiFingerprint,
 }: PhotoThumbnailProps): React.ReactElement {
   const { playSound } = useSoundContext();
   const placesReady = usePlacesReady();
@@ -107,6 +111,7 @@ export default function PhotoThumbnail({
             </span>
           ))
         )}
+        <AiFingerprintBadge compact result={aiFingerprint} />
         {isDemo && <DemoDataBadge />}
       </span>
     </Link>

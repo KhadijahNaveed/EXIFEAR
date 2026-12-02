@@ -1,17 +1,33 @@
-// Covers R1.4, R5.5: Map screen gated by the OpenStreetMap notice (MapView mounts in task 9.2)
+// Covers R1.4, R5.5: Map screen gated by the Google Maps notice; MapView mounts after acknowledgement
 
-import React from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../../context/AppContext';
+import { MIN_CLUSTER_PHOTOS } from '../../types/constants';
+import MapView from '../map/MapView';
+import MarkerDetailPanel from '../map/MarkerDetailPanel';
 import OsmNoticeModal from '../ui/OsmNoticeModal';
 import styles from './MapScreen.module.css';
 
 export default function MapScreen(): React.ReactElement {
   const { state, dispatch } = useAppContext();
   const navigate = useNavigate();
-  const hasGps = state.photos.some((p) => p.metadata?.gps !== undefined);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const gpsPhotos = useMemo(
+    () => state.photos.filter((p) => p.metadata?.gps !== undefined),
+    [state.photos],
+  );
+  const selected = state.photos.find((p) => p.id === selectedId);
+  const closePanel = useCallback(() => setSelectedId(null), []);
+  // Same rule as PhotoDetailScreen: labels only with enough GPS photos for a cluster.
+  const inferenceLabels =
+    selected !== undefined && gpsPhotos.length >= MIN_CLUSTER_PHOTOS
+      ? state.clusters
+          .filter((c) => c.photoIds.includes(selected.id) && c.inferenceLabel?.trim())
+          .map((c) => (c.inferenceLabel ?? '').trim())
+      : [];
 
-  if (!hasGps) {
+  if (gpsPhotos.length === 0) {
     return (
       <main className={styles.screen}>
         <h1 className={styles.heading}>Where your photos have been</h1>
@@ -27,7 +43,18 @@ export default function MapScreen(): React.ReactElement {
     <main className={styles.screen}>
       <h1 className={styles.heading}>Where your photos have been</h1>
       {state.osmNoticeAcknowledged ? (
-        <div data-testid="map-mount" className={styles.mount} />
+        <div data-testid="map-mount" className={styles.mount}>
+          <MapView photos={gpsPhotos} onSelectPhoto={setSelectedId} />
+          {selected && (
+            <MarkerDetailPanel
+              photo={selected}
+              isDemo={state.isSampleSession}
+              aiFingerprint={state.aiFingerprintResults[selected.id]}
+              onClose={closePanel}
+              inferenceLabels={inferenceLabels}
+            />
+          )}
+        </div>
       ) : (
         <OsmNoticeModal
           onAcknowledge={() => dispatch({ type: 'OSM_NOTICE_ACK' })}

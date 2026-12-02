@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from 'react';
 
 import { useAppContext } from '../context/AppContext';
 import { extractMetadata } from '../modules/extractor';
+import { inspectAiFingerprint } from '../modules/c2paInspector';
 import { EXTRACTION_CONCURRENCY } from '../types/constants';
 import type { Photo } from '../types/index';
 
@@ -50,14 +51,21 @@ export function useExtraction(): ExtractionProgress {
           if (!photosRef.current.some((p) => p.id === photoId)) return;
           if (result.extractionError !== undefined) {
             dispatch({ type: 'EXTRACTION_ERROR', photoId, error: result.extractionError });
+            dispatch({ type: 'AI_FINGERPRINT_DONE', photoId, result: inspectAiFingerprint(null) });
           } else if (result.metadata !== null) {
             dispatch({ type: 'EXTRACTION_DONE', photoId, metadata: result.metadata });
+            dispatch({
+              type: 'AI_FINGERPRINT_DONE',
+              photoId,
+              result: inspectAiFingerprint(result.metadata),
+            });
           } else {
             dispatch({
               type: 'EXTRACTION_ERROR',
               photoId,
               error: 'Could not read metadata',
             });
+            dispatch({ type: 'AI_FINGERPRINT_DONE', photoId, result: inspectAiFingerprint(null) });
           }
         })
         .catch(() => {

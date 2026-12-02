@@ -1,6 +1,7 @@
 // Covers R4.1, R4.2, R4.6, R4.7 — EXIF/XMP extraction and normalisation
 
 import exifr from 'exifr';
+import { detectC2pa, readPngTextFields } from './c2paScan';
 import type { ExtractedMetadata, GpsData } from '../types/index';
 
 /** Explicit allowlist passed to exifr.parse (design.md §Key Algorithms 1). */
@@ -94,6 +95,24 @@ function xmpText(v: unknown): string | undefined {
   return undefined;
 }
 
+const NON_XMP_KEYS = new Set(['gps', 'exif', 'ifd0', 'tiff', 'image', 'ifd1', 'thumbnail', 'interop', 'makerNote', 'userComment']);
+
+/**
+ * Flattens XMP to `prefix:Name` keys. exifr (mergeOutput:false) groups XMP by
+ * namespace at the top level (xmp, dc, photoshop, Iptc4xmpExt, ...). A legacy
+ * `xmp` block holding already-flat or `prefix:Name` keys is handled too.
+ */
+function flattenXmp(root: RawRecord): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [ns, block] of Object.entries(root)) {
+    if (NON_XMP_KEYS.has(ns) || !isRecord(block)) continue;
+    for (const [name, value] of Object.entries(block)) {
+      out[name.includes(':') ? name : `${ns}:${name}`] = value;
+    }
+  }
+  return out;
+}
+
 /**
  * Normalises raw exifr output (segmented or flat) to ExtractedMetadata.
  * Absent fields are left undefined; nothing is fabricated.
@@ -103,11 +122,11 @@ export function normalizeMetadata(raw: unknown): ExtractedMetadata {
   const segmentNames = ['gps', 'exif', 'ifd0', 'tiff', 'image'];
   const segments = segmentNames.map((n) => root[n]).filter(isRecord);
   const blocks: RawRecord[] = [...segments, root];
-  const xmp: RawRecord = isRecord(root['xmp']) ? root['xmp'] : {};
+  const rawXmpFields = flattenXmp(root);
 
   const metadata: ExtractedMetadata = {
     c2paClaimPresent: false,
-    rawXmpFields: { ...xmp },
+    rawXmpFields,
   };
 
   const gps = toGps(blocks);
@@ -124,14 +143,30 @@ export function normalizeMetadata(raw: unknown): ExtractedMetadata {
   const bearing = toBearing(pick(blocks, 'GPSImgDirection'));
   if (bearing !== undefined) metadata.gpsBearing = bearing;
 
-  const creatorTool = xmpText(xmp['CreatorTool']);
+  const creatorTool = xmpText(rawXmpFields['xmp:CreatorTool']);
   if (creatorTool !== undefined) metadata.xmpCreatorTool = creatorTool;
-  const description = xmpText(xmp['description']);
+  const description = xmpText(rawXmpFields['dc:description']);
   if (description !== undefined) metadata.xmpDcDescription = description;
-  const history = xmpText(xmp['History']);
+  const history = xmpText(rawXmpFields['photoshop:History']);
   if (history !== undefined) metadata.photoshopHistory = history;
+  const sourceType = xmpText(rawXmpFields['Iptc4xmpExt:DigitalSourceType']);
+  if (sourceType !== undefined) metadata.digitalSourceType = sourceType;
 
   return metadata;
+}
+
+/** Bytes scanned for JPEG (C2PA sits in the header area). PNG/WebP are scanned whole. */
+const JPEG_SCAN_BYTES = 2 * 1024 * 1024;
+
+async function scanBytes(file: File | Blob): Promise<{ c2pa: boolean; png: Record<string, string> }> {
+  try {
+    const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+    const isJpeg = head[0] === 0xff && head[1] === 0xd8;
+    const bytes = new Uint8Array(await (isJpeg ? file.slice(0, JPEG_SCAN_BYTES) : file).arrayBuffer());
+    return { c2pa: detectC2pa(bytes).present, png: readPngTextFields(bytes) };
+  } catch {
+    return { c2pa: false, png: {} };
+  }
 }
 
 /**
@@ -141,7 +176,11 @@ export function normalizeMetadata(raw: unknown): ExtractedMetadata {
 export async function extractMetadata(file: File | Blob): Promise<ExtractionResult> {
   try {
     const raw: unknown = await exifr.parse(file, PARSE_OPTIONS);
-    return { metadata: normalizeMetadata(raw) };
+    const metadata = normalizeMetadata(raw);
+    const scan = await scanBytes(file);
+    metadata.c2paClaimPresent = scan.c2pa;
+    if (Object.keys(scan.png).length > 0) metadata.pngTextFields = scan.png;
+    return { metadata };
   } catch (err: unknown) {
     console.warn('Metadata extraction failed; continuing without metadata.');
     const reason = err instanceof Error && err.message ? err.message : 'unknown error';

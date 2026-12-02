@@ -19,8 +19,10 @@ export interface ExtractedMetadata {
   xmpCreatorTool?: string;
   xmpDcDescription?: string;
   photoshopHistory?: string;
+  digitalSourceType?: string; // Iptc4xmpExt:DigitalSourceType
   c2paClaimPresent: boolean;
-  rawXmpFields: Record<string, unknown>;  // full XMP block for C2PA scan
+  rawXmpFields: Record<string, unknown>;  // flattened `prefix:Name` XMP fields
+  pngTextFields?: Record<string, string>; // PNG tEXt/iTXt generator keys, ≤200 chars each
 }
 
 /** Synthetic metadata record matching the EXIF embedded in a bundled sample JPEG. */

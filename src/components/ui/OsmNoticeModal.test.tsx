@@ -10,7 +10,7 @@ describe('OsmNoticeModal', () => {
     render(<OsmNoticeModal onAcknowledge={() => undefined} />);
     expect(screen.getByText(OSM_DISCLOSURE)).toBeTruthy();
     expect(OSM_DISCLOSURE).toBe(
-      "Map tiles are fetched from OpenStreetMap. This reveals the approximate area you are viewing to OpenStreetMap's tile servers.",
+      'The map is loaded from Google Maps. This reveals the approximate area you are viewing to Google.',
     );
     const dialog = screen.getByRole('dialog');
     expect(dialog.getAttribute('aria-modal')).toBe('true');

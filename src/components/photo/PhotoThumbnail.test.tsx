@@ -84,6 +84,25 @@ describe('PhotoThumbnail', () => {
     expect(screen.queryByText('Reading…')).toBeNull();
   });
 
+  it('shows a compact AI marker pill only when detected', () => {
+    const { rerender } = render(
+      <ReducedMotionProvider>
+        <MemoryRouter>
+          <PhotoThumbnail photo={makePhoto()} aiFingerprint={{ status: 'detected' }} />
+        </MemoryRouter>
+      </ReducedMotionProvider>,
+    );
+    expect(screen.getByText('AI marker')).toBeTruthy();
+    rerender(
+      <ReducedMotionProvider>
+        <MemoryRouter>
+          <PhotoThumbnail photo={makePhoto()} aiFingerprint={{ status: 'not_detected' }} />
+        </MemoryRouter>
+      </ReducedMotionProvider>,
+    );
+    expect(screen.queryByText('AI marker')).toBeNull();
+  });
+
   it('shows a Demo Data badge only when isDemo', () => {
     renderThumb(makePhoto(), true);
     expect(screen.getByText('Demo Data')).toBeTruthy();

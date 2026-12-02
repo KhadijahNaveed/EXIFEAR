@@ -75,7 +75,11 @@ export default function PhotoGridScreen(): React.ReactElement {
           <ul className={styles.grid} aria-label="Photos">
             {visible.map((photo) => (
               <li key={photo.id} className={styles.cell}>
-                <PhotoThumbnail photo={photo} isDemo={isSampleSession} />
+                <PhotoThumbnail
+                  photo={photo}
+                  isDemo={isSampleSession}
+                  aiFingerprint={state.aiFingerprintResults[photo.id]}
+                />
               </li>
             ))}
           </ul>

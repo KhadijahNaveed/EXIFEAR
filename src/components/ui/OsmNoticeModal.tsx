@@ -1,10 +1,10 @@
-// Covers R1.4: OpenStreetMap disclosure modal shown before any tile request
+// Covers R1.4: Google Maps disclosure modal shown before the map script or any tile is requested
 
 import React, { useEffect, useRef } from 'react';
 import styles from './OsmNoticeModal.module.css';
 
 export const OSM_DISCLOSURE =
-  "Map tiles are fetched from OpenStreetMap. This reveals the approximate area you are viewing to OpenStreetMap's tile servers.";
+  'The map is loaded from Google Maps. This reveals the approximate area you are viewing to Google.';
 export const OSM_REASSURANCE =
   'Your photos and their metadata are never sent. Only the map area you look at is requested.';
 

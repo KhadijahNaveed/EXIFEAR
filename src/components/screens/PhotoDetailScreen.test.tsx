@@ -97,6 +97,24 @@ describe('PhotoDetailScreen', () => {
     expect(screen.queryByText('Demo Data')).toBeNull();
   });
 
+  it('shows the AI fingerprint badge under the "AI fingerprint" heading', () => {
+    renderAt('/photos/a');
+    seed([makePhoto('a', 'user')], []);
+    act(() => {
+      dispatchRef?.({
+        type: 'AI_FINGERPRINT_DONE',
+        photoId: 'a',
+        result: {
+          status: 'detected',
+          detectedFields: [{ field: 'xmp:CreatorTool', value: 'Adobe Firefly' }],
+        },
+      });
+    });
+    expect(screen.getByRole('heading', { level: 2, name: 'AI fingerprint' })).toBeTruthy();
+    expect(screen.getByText('AI Fingerprint Detected')).toBeTruthy();
+    expect(screen.getByText('Adobe Firefly')).toBeTruthy();
+  });
+
   it('shows "No location data" and no map link without GPS', () => {
     renderAt('/photos/b');
     seed([makePhoto('a', 'user'), makePhoto('b', 'user')], ['a']);

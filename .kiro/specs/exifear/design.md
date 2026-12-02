@@ -39,7 +39,7 @@ User selects files                       Sample Photos button
     ┌─────┴──────────────────┐
     ▼                        ▼
   MapView              GhostSpeaksView
-  (Leaflet)             PhotoGridView
+  (Google Maps)           PhotoGridView
                         PhotoDetailView
                         BlindGhostView
                         PreventionGuideView
@@ -76,7 +76,7 @@ While at least one Photo is loaded, navigation persists across screens via a bot
 | `soundSystem` | AudioContext graph, named triggers, mute state | Web Audio API |
 | `sampleLoader` | `fetch` bundled JPEG assets, construct `Photo` objects | Vite asset imports |
 | `heicChecker` | Extension detection + `createImageBitmap` codec probe | Browser API |
-| `mapLayer` | React-Leaflet component tree, cluster group | `react-leaflet`, `leaflet.markercluster` |
+| `mapLayer` | Google Maps component tree, marker clustering | `@googlemaps/js-api-loader`, `@googlemaps/markerclusterer` |
 | `particleSystem` | Layered Canvas 2D fog behind the Landing_Page | Canvas API |
 
 ---
@@ -160,7 +160,7 @@ While at least one Photo is loaded, navigation persists across screens via a bot
 
 **`<GhostCharacter>`** — an SVG/CSS animated ghost that plays its walk cycle while story text is being revealed and idles (paused) afterwards. Closes eyes on successful clean operations.
 
-**`<MapView>`** — wraps `react-leaflet` `MapContainer`. Defers rendering until the OSM notice has been dismissed. Uses `leaflet.markercluster` for automatic clustering of overlapping markers.
+**`<MapView>`** — loads Google Maps through `@googlemaps/js-api-loader`. Defers rendering until the map notice has been dismissed. Uses `MarkerClusterer` from `@googlemaps/markerclusterer` for automatic clustering of overlapping markers. Shows an error with a link to `/photos` if the key is missing or the map fails to load.
 
 **`<RequirePhotos>`** — a route wrapper in `components/layout/`. Renders its child screen when `state.photos.length > 0`; otherwise renders `<Navigate to="/" replace />`. The Prevention Guide is not wrapped, so it stays reachable with no Photos loaded.
 
@@ -550,40 +550,12 @@ not removed. The UI displays this caveat to the user (Requirement 9.7).
 
 ### 6. C2PA / XMP Inspection (c2paInspector.ts)
 
-The `exifr.parse` call already extracts the full XMP block into `rawXmpFields`. The inspector runs synchronously on this output:
+Two stages, both local with no network.
 
-```typescript
-const AI_TOOL_PATTERNS = [
-  /dall[\s-]?e/i,
-  /midjourney/i,
-  /stable[\s-]?diffusion/i,
-  /firefly/i,
-  /adobe[\s-]?generative[\s-]?fill/i,
-];
+1. **Byte scan (`c2paScan.ts`, called by the extractor).** `detectC2pa` walks the file's markers or chunks: JPEG APP11 (0xFFEB) segments holding a JUMBF `jumb` box whose label contains `c2pa` (stops at SOS; first 2 MB), PNG `caBX` chunks, and WebP `C2PA` RIFF chunks. Malformed or truncated input gives `{ present: false }`. `readPngTextFields` reads PNG tEXt/iTXt `parameters`, `prompt` and `workflow` (values cut to 200 chars). Results land in `c2paClaimPresent` and `pngTextFields`.
+2. **Inspector (`c2paInspector.ts`).** exifr (`mergeOutput: false`) groups XMP by namespace (`xmp`, `dc`, `photoshop`, `Iptc4xmpExt`); the extractor flattens it to `prefix:Name` keys in `rawXmpFields`. `inspectAiFingerprint` reports: `c2pa:manifest`; any XMP value or PNG text matching `AI_TOOL_PATTERNS` (DALL-E, Midjourney, Stable Diffusion, Firefly, Generative Fill/Expand, Imagen, Gemini, ChatGPT/OpenAI, Ideogram, Leonardo, Flux, ComfyUI, AUTOMATIC1111, whole-word); `Iptc4xmpExt:DigitalSourceType` ending in `trainedAlgorithmicMedia` ("IPTC: AI-generated") or `compositeWithTrainedAlgorithmicMedia` ("IPTC: AI-edited composite"); and PNG generation keys ("Stable Diffusion generation parameters"). `null` metadata or an exception gives `status: 'error'`.
 
-const SCANNED_FIELDS = [
-  'xmp:CreatorTool',
-  'dc:description',
-  'photoshop:History',
-];
-
-function inspectAiFingerprint(metadata: ExtractedMetadata): AiFingerprintResult {
-  if (metadata.c2paClaimPresent) {
-    return { status: 'detected', detectedFields: [{ field: 'c2pa:claim', value: 'present' }] };
-  }
-  const hits: Array<{ field: string; value: string }> = [];
-  for (const field of SCANNED_FIELDS) {
-    const val = getXmpField(metadata.rawXmpFields, field);
-    if (val && AI_TOOL_PATTERNS.some(p => p.test(val))) {
-      hits.push({ field, value: val });
-    }
-  }
-  return hits.length > 0
-    ? { status: 'detected', detectedFields: hits }
-    : { status: 'not_detected' };
-}
-```
-
+`SCANNED_FIELDS` stays `xmp:CreatorTool`, `dc:description`, `photoshop:History`; all other XMP values are scanned with the same patterns.
 ### 7. Sound System (soundSystem.ts)
 
 ```
@@ -627,7 +599,7 @@ deep hit plus rising dissonant saw swell (~3 s). Tunables live in constants.ts.
 | Bulk clean partial failure | Per-photo error indicators; successful photos still downloadable |
 | C2PA parse failure | "AI fingerprint inspection could not be completed" notice on photo detail |
 | `AudioContext` creation blocked | Sound silently unavailable; mute toggle remains visible but inert |
-| OpenStreetMap tiles unavailable | Leaflet shows blank tile placeholders; map panning/zooming still works |
+| Google Maps unavailable (load failure, bad key, billing or referrer error) | `MapView` shows "The map could not load: <reason>. Your photo data is still shown in the photo grid." with a link to `/photos`; no fake map is drawn |
 | Bundled font fails to load | Browser uses the fallback stack (`serif`, `system-ui`, `monospace`); no external request is made |
 | Leak Demo sample image fails to load | Metadata rows and badges still render; the image area shows its alt text "Sample photo (synthetic)" |
 | Photo screen URL opened with no Photos loaded | `RequirePhotos` redirects to `/` |

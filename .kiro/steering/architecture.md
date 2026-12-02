@@ -16,12 +16,12 @@ Nine modules own distinct concerns and must not cross-import each other directly
 | `inferenceEngine` | `src/modules/inferenceEngine.ts` | Pure functions only. No I/O, no React imports. |
 | `storyEngine` | `src/modules/storyEngine.ts` | Pure functions only. No I/O, no React imports. |
 | `cleaner` | `src/modules/cleaner.ts` | Only uses Canvas API. Never calls fetch or exifr. |
-| `c2paInspector` | `src/modules/c2paInspector.ts` | Reads from exifr XMP output. No network calls. |
+| `c2paInspector` | `src/modules/c2paInspector.ts` | Reads `ExtractedMetadata` (extractor output) only. No network calls. The extractor uses the pure byte-parsing helper `src/modules/c2paScan.ts` (C2PA JUMBF and PNG text chunks) to fill that metadata. |
 | `geocoder` | `src/modules/geocoder.ts` | The only module allowed to fetch Google (Geocoding v4, lat/lng only, after consent). No React, no exifr. |
 | `soundSystem` | `src/modules/soundSystem.ts` | Wraps Web Audio API. No React imports. |
 | `sampleLoader` | `src/modules/sampleLoader.ts` | Uses Vite static asset imports. No exifr calls. |
 | `heicChecker` | `src/modules/heicChecker.ts` | Uses `createImageBitmap` probe only. |
-| `mapLayer` | `src/components/map/` | React-Leaflet components only. No metadata logic. |
+| `mapLayer` | `src/components/map/` | Google Maps JavaScript API via `@googlemaps/js-api-loader` and `@googlemaps/markerclusterer`. Loaded only after the map notice is acknowledged. No metadata logic. |
 
 ## File and Folder Structure
 ```

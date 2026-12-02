@@ -613,6 +613,21 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761411146
+      },
+      {
+        "executionId": "f2fe1a8a-ade1-484e-bdbc-257929cc89ca",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796124176438
+      },
+      {
+        "executionId": "b0ca3156-89cc-4441-aee3-b6692dde7244",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796177539036
+      },
+      {
+        "executionId": "b0ca3156-89cc-4441-aee3-b6692dde7244",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796177763079
       }
     ],
     "9.3 Implement `PhotoMarker` and `MarkerDetailPanel`": [
@@ -620,6 +635,16 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761411252
+      },
+      {
+        "executionId": "b0ca3156-89cc-4441-aee3-b6692dde7244",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796177763571
+      },
+      {
+        "executionId": "b0ca3156-89cc-4441-aee3-b6692dde7244",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796177901773
       }
     ],
     "9.4 Implement `PhotoDetailScreen`": [
@@ -644,6 +669,16 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761411425
+      },
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796180981260
+      },
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796180988925
       }
     ],
     "10. Checkpoint — map and details": [
@@ -750,6 +785,16 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761411956
+      },
+      {
+        "executionId": "f38790f9-7a47-4911-80f6-e857bf547cae",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796181829375
+      },
+      {
+        "executionId": "f38790f9-7a47-4911-80f6-e857bf547cae",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796181881204
       }
     ],
     "13.3 Ensure Prevention Guide is reachable within 2 taps from any screen": [
@@ -757,6 +802,16 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761412022
+      },
+      {
+        "executionId": "f38790f9-7a47-4911-80f6-e857bf547cae",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796181892674
+      },
+      {
+        "executionId": "f38790f9-7a47-4911-80f6-e857bf547cae",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796182044682
       }
     ],
     "14. Checkpoint — Prevention Guide": [
@@ -771,6 +826,16 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761412124
+      },
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796180989243
+      },
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796181232276
       }
     ],
     "15.3 Implement `AiFingerprintBadge` component and wire inspection into pipeline": [
@@ -778,6 +843,16 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761412172
+      },
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796181232432
+      },
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796181368424
       }
     ],
     "16. Checkpoint — C2PA inspection": [
@@ -903,6 +978,27 @@
         "executionId": "a3e873c8-01d5-46fc-af31-6283f5e24885",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1796121987478
+      }
+    ],
+    "9. Implement interactive map and photo detail view": [
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796180989036
+      }
+    ],
+    "15. Implement C2PA / XMP AI fingerprint inspection": [
+      {
+        "executionId": "39997777-4c82-47c5-a14b-a4f38b3c68f6",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796181368505
+      }
+    ],
+    "13. Implement Prevention Guide screen": [
+      {
+        "executionId": "f38790f9-7a47-4911-80f6-e857bf547cae",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796182044764
       }
     ]
   }

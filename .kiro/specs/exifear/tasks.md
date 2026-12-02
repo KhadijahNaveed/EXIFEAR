@@ -344,23 +344,23 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
 
 ### Phase 4 — Map and Details
 
-- [ ] 9. Implement interactive map and photo detail view
+- [x] 9. Implement interactive map and photo detail view
   - [x] 9.1 Implement OSM notice modal
-    - Create `src/components/ui/OsmNoticeModal.tsx` informing the user that tile images are fetched from OpenStreetMap and that their approximate location may be inferred from those requests
+    - Create `src/components/ui/OsmNoticeModal.tsx` informing the user that the map is loaded from Google Maps and that the approximate area being viewed is revealed to Google
     - Show the modal once, the first time the user navigates to the Map screen, before any tile request is issued
     - Dispatch `OSM_NOTICE_ACK` on dismissal; defer `MapView` mounting until acknowledged
     - _Requirements: R1.4_
 
-  - [ ] 9.2 Implement `MapView` with clustering
+  - [x] 9.2 Implement `MapView` with clustering
     - Mount `MapView` inside the `data-testid="map-mount"` region of `MapScreen` (rendered only after OSM acknowledgement)
-    - Create `src/components/map/MapView.tsx` using `react-leaflet` `MapContainer` with `TileLayer` (OpenStreetMap tiles, attribution present)
-    - Wrap markers in `MarkerClusterGroup` from `leaflet.markercluster`; a clustered marker displays the count of overlapping photos when two or more share identical GPS coordinates
-    - Support pan and zoom levels 0–19
+    - Create `src/components/map/MapView.tsx` using Google Maps via `@googlemaps/js-api-loader` (`setOptions` + `importLibrary`), loaded only after acknowledgement; show an error with a link to `/photos` if loading or the key fails
+    - Cluster markers with `MarkerClusterer` from `@googlemaps/markerclusterer`; a clustered marker displays the count of overlapping photos when two or more share identical GPS coordinates
+    - Support pan and zoom levels 0–21
     - If all photos lack GPS data, render no map and display the "no location data found" informational message instead
     - _Requirements: R5.1, R5.2, R5.4, R5.5, R5.6_
 
-  - [ ] 9.3 Implement `PhotoMarker` and `MarkerDetailPanel`
-    - Create `src/components/map/PhotoMarker.tsx` placing one marker per GPS-tagged photo
+  - [x] 9.3 Implement `PhotoMarker` and `MarkerDetailPanel`
+    - No separate `PhotoMarker` component: markers (one per GPS-tagged photo) are created inside `src/components/map/MapView.tsx`
     - Create `src/components/map/MarkerDetailPanel.tsx` opening on marker click, showing: photo preview, GPS coordinates, timestamp, camera make and model, the Google place name (`photo.geocode.label` and `formattedAddress` when `status === 'success'`, "Looking up the place…" while loading, "Place name unavailable" on error or timeout, "Google found no address for this spot." for no results) with the offline city line as fallback for error, timeout, unconfigured, declined or absent lookups, plus any inference; replace existing open panel content with newly selected photo's data
     - _Requirements: R5.3_
 
@@ -368,7 +368,7 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - Create `src/components/screens/PhotoDetailScreen.tsx` displaying `<MetadataTable />`, `<AiFingerprintBadge />` (placeholder for Phase 7), and `<InferenceList />` (shows "Inference: …" labels for the photo's cluster, or nothing when fewer than 3 GPS photos exist)
     - _Requirements: R4.4, R4.5, R6.6_
 
-  - [ ] 9.5 Wire map trigger sound
+  - [x] 9.5 Wire map trigger sound
     - In `PhotoGridScreen` or via `AppContext`, trigger the `analysis_done` sound once after all extractions complete
     - _Requirements: R8.6_
 
@@ -418,7 +418,7 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
 
 ### Phase 6 — Prevention Guide
 
-- [ ] 13. Implement Prevention Guide screen
+- [x] 13. Implement Prevention Guide screen
   - [x] 13.1 Implement `PlatformTabs` with Android and iPhone steps
     - Create `src/components/ui/PlatformTabs.tsx` with an Android tab (default) and an iPhone tab
     - Create `src/components/screens/PreventionGuideScreen.tsx` using `PlatformTabs`
@@ -426,11 +426,11 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - Android tab must be shown by default when the screen is opened
     - _Requirements: R10.1, R10.2, R10.3, R10.4_
 
-  - [ ] 13.2 Verify no device permission requests are made
+  - [x] 13.2 Verify no device permission requests are made
     - Audit all code paths to confirm the app never calls `navigator.geolocation`, `navigator.mediaDevices`, or any permission API during app use
     - _Requirements: R10.5_
 
-  - [ ] 13.3 Ensure Prevention Guide is reachable within 2 taps from any screen
+  - [x] 13.3 Ensure Prevention Guide is reachable within 2 taps from any screen
     - Confirm `BottomNav` and `SideNav` both include a direct link to `PreventionGuideScreen`
     - Confirm the landing Final CTA links to the Prevention Guide, and the guide shows a "Back to start" link while no photos are loaded
     - _Requirements: R10.1_
@@ -442,8 +442,8 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
 
 ### Phase 7 — Optional Features
 
-- [ ] 15. Implement C2PA / XMP AI fingerprint inspection
-  - [ ] 15.1 Implement `c2paInspector` module
+- [x] 15. Implement C2PA / XMP AI fingerprint inspection
+  - [x] 15.1 Implement `c2paInspector` module
     - Create `src/modules/c2paInspector.ts` with the `AI_TOOL_PATTERNS` array and `SCANNED_FIELDS` list from the design
     - Implement `inspectAiFingerprint(metadata: ExtractedMetadata): AiFingerprintResult`:
       - If `c2paClaimPresent` is `true`, return `status: 'detected'` with `detectedFields: [{ field: 'c2pa:claim', value: 'present' }]`
@@ -456,13 +456,13 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - **Validates: Requirements R12.1, R12.2, R12.3**
     - Co-locate in `src/modules/c2paInspector.property.test.ts`
 
-  - [ ] 15.3 Implement `AiFingerprintBadge` component and wire inspection into pipeline
+  - [x] 15.3 Implement `AiFingerprintBadge` component and wire inspection into pipeline
     - Create `src/components/photo/AiFingerprintBadge.tsx` rendering:
       - "AI Fingerprint Detected" with field names and values when `status === 'detected'`
       - "No AI fingerprint detected" when `status === 'not_detected'`
       - "AI fingerprint inspection could not be completed" when `status === 'error'`
       - For every status, also render the disclosure text (absence ≠ not AI-generated; presence ≠ AI-generated)
-    - Add `c2paInspector` call in `useExtraction` after extraction completes; dispatch `AI_FINGERPRINT_DONE`
+    - Add `c2paInspector` call in `useExtraction` after extraction completes; dispatch `AI_FINGERPRINT_DONE` (already done in 15.1; only the badge remains)
     - _Requirements: R12.2, R12.3, R12.4, R12.5_
 
   - [ ]* 15.4 Write property tests for AI fingerprint disclosure rendering

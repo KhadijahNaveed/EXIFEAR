@@ -84,6 +84,8 @@ describe('useExtraction', () => {
     });
 
     expect(mockExtract).toHaveBeenCalledTimes(2);
+    expect(latest?.aiFingerprintResults['a']?.status).toBe('not_detected');
+    expect(latest?.aiFingerprintResults['b']?.status).toBe('error');
     expect(errSpy).not.toHaveBeenCalled();
     errSpy.mockRestore();
   });
