@@ -111,8 +111,11 @@ export default function PhotoThumbnail({
             </span>
           ))
         )}
-        <AiFingerprintBadge compact result={aiFingerprint} />
+        <AiFingerprintBadge compact showAll result={aiFingerprint} />
         {isDemo && <DemoDataBadge />}
+        <span className={styles.detailsButton} aria-hidden="true">
+          View details →
+        </span>
       </span>
     </Link>
   );

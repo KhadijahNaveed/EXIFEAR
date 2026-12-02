@@ -136,3 +136,7 @@ export const CLEAN_CARD_EYE_SIZE_PX = 36;
 export const DOWNLOAD_ALL_DELAY_MS = 400;
 /** Fewest cleaned photos before "Download all clean copies" appears. */
 export const DOWNLOAD_ALL_MIN_PHOTOS = 2;
+
+// ── AI fingerprint scan action (R12.2, R12.3, R12.5) ──
+/** Minimum time (ms) the "Scanning…" state stays visible, so the user sees it. */
+export const AI_SCAN_MIN_MS = 600;

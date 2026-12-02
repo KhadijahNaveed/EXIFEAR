@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useAppContext } from '../../context/AppContext';
+import { useAiScan } from '../../hooks/useAiScan';
 import PhotoThumbnail from '../photo/PhotoThumbnail';
 import ParticleCanvas from '../particles/ParticleCanvas';
 import DemoDataBadge from '../ui/DemoDataBadge';
@@ -23,6 +24,11 @@ export default function PhotoGridScreen(): React.ReactElement {
   const { state } = useAppContext();
   const { photos, isSampleSession } = state;
   const [filter, setFilter] = useState<Filter>('all');
+  const { scan, isScanning, notice } = useAiScan();
+
+  const aiResults = photos.map((p) => state.aiFingerprintResults[p.id]);
+  const aiFound = aiResults.filter((r) => r?.status === 'detected').length;
+  const aiFailed = aiResults.filter((r) => r?.status === 'error').length;
 
   const leaking = photos.filter((p) => p.metadata?.gps !== undefined).length;
   const visible = photos.filter((p) => {
@@ -52,6 +58,25 @@ export default function PhotoGridScreen(): React.ReactElement {
           location
           {isSampleSession && <DemoDataBadge />}
         </p>
+
+        <div className={styles.scanRow}>
+          <button
+            type="button"
+            className={styles.scanButton}
+            disabled={isScanning}
+            aria-busy={isScanning}
+            onClick={() => {
+              void scan().catch(() => undefined);
+            }}
+          >
+            {isScanning ? 'Scanning…' : 'Scan for AI fingerprints'}
+          </button>
+          <p className={styles.scanSummary} aria-live="polite">
+            AI scan: {aiFound} of {photos.length} photos carry AI markers
+            {aiFailed > 0 && ` · ${aiFailed} ${aiFailed === 1 ? 'check' : 'checks'} failed`}
+            {notice !== null && ` · ${notice}`}
+          </p>
+        </div>
 
         <div className={styles.filters} role="group" aria-label="Filter photos">
           {FILTERS.map((f) => (

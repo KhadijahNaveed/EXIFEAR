@@ -6,6 +6,7 @@ import { AppProvider, useAppContext } from '../../context/AppContext';
 import { ReducedMotionProvider } from '../../context/ReducedMotionContext';
 import { SoundProvider } from '../../context/SoundContext';
 import type { Action, Photo } from '../../types';
+import { AI_SCAN_MIN_MS } from '../../types/constants';
 import PhotoGridScreen from './PhotoGridScreen';
 
 vi.mock('../particles/ParticleCanvas', () => ({ default: () => null }));
@@ -99,6 +100,32 @@ describe('PhotoGridScreen', () => {
     renderScreen([makePhoto('a', 'user', true)]);
     fireEvent.click(screen.getByRole('button', { name: 'Clean' }));
     expect(screen.getByText(/no photos match/i)).toBeTruthy();
+  });
+
+  it('scan button goes busy then idle, and the summary counts markers', async () => {
+    vi.useFakeTimers();
+    try {
+      renderScreen(THREE());
+      act(() => {
+        dispatchRef?.({ type: 'AI_FINGERPRINT_DONE', photoId: 'a', result: { status: 'detected' } });
+        dispatchRef?.({ type: 'AI_FINGERPRINT_DONE', photoId: 'b', result: { status: 'error' } });
+      });
+      expect(screen.getByText(/AI scan: 1 of 3 photos carry AI markers · 1 check failed/)).toBeTruthy();
+
+      const button = screen.getByRole('button', { name: 'Scan for AI fingerprints' });
+      fireEvent.click(button);
+      const busy = screen.getByRole('button', { name: 'Scanning…' });
+      expect(busy.getAttribute('aria-busy')).toBe('true');
+      expect((busy as HTMLButtonElement).disabled).toBe(true);
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(AI_SCAN_MIN_MS);
+      });
+      const idle = screen.getByRole('button', { name: 'Scan for AI fingerprints' });
+      expect((idle as HTMLButtonElement).disabled).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('links onward and shows Demo Data in sample sessions', () => {

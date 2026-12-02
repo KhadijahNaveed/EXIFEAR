@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { useAppContext } from '../../context/AppContext';
 import { DETAIL_EYE_SIZE_PX, MIN_CLUSTER_PHOTOS } from '../../types/constants';
+import { useAiScan } from '../../hooks/useAiScan';
 import GhostEye from '../ghost/GhostEye';
 import AiFingerprintBadge from '../photo/AiFingerprintBadge';
 import MetadataTable from '../photo/MetadataTable';
@@ -19,6 +20,7 @@ export default function PhotoDetailScreen(): React.ReactElement {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { state } = useAppContext();
+  const { scan, isScanning, notice } = useAiScan();
   const { photos, clusters, isSampleSession } = state;
 
   const index = photos.findIndex((p) => p.id === id);
@@ -132,6 +134,22 @@ export default function PhotoDetailScreen(): React.ReactElement {
                 result={state.aiFingerprintResults[photo.id]}
                 isDemo={isSampleSession}
               />
+              <button
+                type="button"
+                className={grid.scanButton}
+                disabled={isScanning}
+                aria-busy={isScanning}
+                onClick={() => {
+                  void scan([photo.id]).catch(() => undefined);
+                }}
+              >
+                {isScanning ? 'Scanning…' : 'Scan this photo again'}
+              </button>
+              {notice !== null && (
+                <p className={styles.note} aria-live="polite">
+                  {notice}
+                </p>
+              )}
             </section>
 
             {labels.length > 0 && (

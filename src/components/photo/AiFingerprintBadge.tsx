@@ -18,6 +18,8 @@ export interface AiFingerprintBadgeProps {
   result: AiFingerprintResult | undefined;
   isDemo?: boolean;
   compact?: boolean;
+  /** Compact only: always show a status pill (none, checking, found, failed). */
+  showAll?: boolean;
 }
 
 function FieldRow({ field, value }: { field: string; value: string }): React.ReactElement {
@@ -47,7 +49,20 @@ export default function AiFingerprintBadge({
   result,
   isDemo = false,
   compact = false,
+  showAll = false,
 }: AiFingerprintBadgeProps): React.ReactElement | null {
+  if (compact && showAll) {
+    if (result === undefined) {
+      return <span className={`${styles.pill} ${styles.pillNone}`}>AI: checking…</span>;
+    }
+    if (result.status === 'detected') {
+      return <span className={`${styles.pill} ${styles.pillDetected}`}>AI marker found</span>;
+    }
+    if (result.status === 'error') {
+      return <span className={`${styles.pill} ${styles.pillError}`}>AI check failed</span>;
+    }
+    return <span className={`${styles.pill} ${styles.pillNone}`}>AI: none found</span>;
+  }
   if (compact) {
     if (result?.status === 'detected') {
       return <span className={`${styles.pill} ${styles.pillDetected}`}>AI marker</span>;

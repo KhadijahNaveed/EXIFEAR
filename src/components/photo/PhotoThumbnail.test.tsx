@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ReducedMotionProvider } from '../../context/ReducedMotionContext';
-import type { Photo } from '../../types';
+import type { AiFingerprintResult, Photo } from '../../types';
 import PhotoThumbnail from './PhotoThumbnail';
 
 const playSound = vi.fn();
@@ -84,23 +84,30 @@ describe('PhotoThumbnail', () => {
     expect(screen.queryByText('Reading…')).toBeNull();
   });
 
-  it('shows a compact AI marker pill only when detected', () => {
-    const { rerender } = render(
-      <ReducedMotionProvider>
-        <MemoryRouter>
-          <PhotoThumbnail photo={makePhoto()} aiFingerprint={{ status: 'detected' }} />
-        </MemoryRouter>
-      </ReducedMotionProvider>,
-    );
-    expect(screen.getByText('AI marker')).toBeTruthy();
-    rerender(
-      <ReducedMotionProvider>
-        <MemoryRouter>
-          <PhotoThumbnail photo={makePhoto()} aiFingerprint={{ status: 'not_detected' }} />
-        </MemoryRouter>
-      </ReducedMotionProvider>,
-    );
-    expect(screen.queryByText('AI marker')).toBeNull();
+  it('shows a "View details" label inside the single card link', () => {
+    renderThumb(makePhoto());
+    expect(screen.getByText(/View details/)).toBeTruthy();
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('shows an AI status pill for every status', () => {
+    const cases: Array<[AiFingerprintResult | undefined, string]> = [
+      [undefined, 'AI: checking…'],
+      [{ status: 'not_detected' }, 'AI: none found'],
+      [{ status: 'detected' }, 'AI marker found'],
+      [{ status: 'error' }, 'AI check failed'],
+    ];
+    for (const [result, label] of cases) {
+      const { unmount } = render(
+        <ReducedMotionProvider>
+          <MemoryRouter>
+            <PhotoThumbnail photo={makePhoto()} aiFingerprint={result} />
+          </MemoryRouter>
+        </ReducedMotionProvider>,
+      );
+      expect(screen.getByText(label)).toBeTruthy();
+      unmount();
+    }
   });
 
   it('shows a Demo Data badge only when isDemo', () => {

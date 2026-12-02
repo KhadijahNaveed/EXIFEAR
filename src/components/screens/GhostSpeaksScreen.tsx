@@ -80,26 +80,32 @@ export default function GhostSpeaksScreen(): React.ReactElement {
               const hasGps = photo.metadata?.gps !== undefined;
               return (
                 <li key={photo.id} className={styles.thumb}>
-                  <img
-                    className={styles.thumbImg}
-                    src={photo.objectUrl}
-                    alt={`Photo ${i + 1}${hasGps ? ', has location data' : ', no location data'}`}
-                    loading="lazy"
-                  />
-                  <span className={styles.thumbEye}>
-                    <GhostEye
-                      size={THUMB_EYE_SIZE_PX}
-                      glow={hasGps ? 'red' : 'dim'}
-                      tracking={false}
+                  <Link
+                    className={styles.thumbLink}
+                    to={`/photos/${photo.id}`}
+                    aria-label={`View details for ${photo.file.name}`}
+                  >
+                    <img
+                      className={styles.thumbImg}
+                      src={photo.objectUrl}
+                      alt={`Photo ${i + 1}${hasGps ? ', has location data' : ', no location data'}`}
+                      loading="lazy"
                     />
-                  </span>
+                    <span className={styles.thumbEye}>
+                      <GhostEye
+                        size={THUMB_EYE_SIZE_PX}
+                        glow={hasGps ? 'red' : 'dim'}
+                        tracking={false}
+                      />
+                    </span>
+                  </Link>
                 </li>
               );
             })}
           </ul>
         )}
 
-        {done && (
+        {story !== null && (
           <nav className={styles.actions} aria-label="Next steps">
             <Link className={styles.primary} to="/map">
               See where you&apos;ve been

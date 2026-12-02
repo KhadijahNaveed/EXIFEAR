@@ -6,6 +6,7 @@ import { AppProvider, useAppContext } from '../../context/AppContext';
 import { ReducedMotionProvider } from '../../context/ReducedMotionContext';
 import { SoundProvider } from '../../context/SoundContext';
 import type { Action, GpsCluster, Photo } from '../../types';
+import { AI_SCAN_MIN_MS } from '../../types/constants';
 import PhotoDetailScreen from './PhotoDetailScreen';
 
 vi.mock('../particles/ParticleCanvas', () => ({ default: () => null }));
@@ -113,6 +114,23 @@ describe('PhotoDetailScreen', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'AI fingerprint' })).toBeTruthy();
     expect(screen.getByText('AI Fingerprint Detected')).toBeTruthy();
     expect(screen.getByText('Adobe Firefly')).toBeTruthy();
+  });
+
+  it('"Scan this photo again" re-runs the scan and stores a result', async () => {
+    vi.useFakeTimers();
+    try {
+      renderAt('/photos/a');
+      seed([makePhoto('a', 'user')], []);
+      fireEvent.click(screen.getByRole('button', { name: 'Scan this photo again' }));
+      expect(screen.getByRole('button', { name: 'Scanning…' }).getAttribute('aria-busy')).toBe('true');
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(AI_SCAN_MIN_MS);
+      });
+      expect(screen.getByText('No AI fingerprint detected')).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Scan this photo again' })).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows "No location data" and no map link without GPS', () => {

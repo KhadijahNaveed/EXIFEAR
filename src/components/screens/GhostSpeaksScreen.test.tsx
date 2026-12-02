@@ -77,7 +77,21 @@ describe('GhostSpeaksScreen', () => {
     expect(screen.queryByRole('link', { name: /blind the ghost/i })).toBeNull();
   });
 
-  it('shows the story and the action links once the reveal is done', () => {
+  it('links each thumbnail to its detail page', () => {
+    renderScreen();
+    dispatch({
+      type: 'PHOTOS_LOADED',
+      photos: [makePhoto('a', 'user', true), makePhoto('b', 'user', false)],
+    });
+    expect(
+      screen.getByRole('link', { name: 'View details for a.jpg' }).getAttribute('href'),
+    ).toBe('/photos/a');
+    expect(
+      screen.getByRole('link', { name: 'View details for b.jpg' }).getAttribute('href'),
+    ).toBe('/photos/b');
+  });
+
+  it('shows the story and the next-step links as soon as the story is set', () => {
     renderScreen();
     dispatch(
       { type: 'PHOTOS_LOADED', photos: [makePhoto('a', 'user', true), makePhoto('b', 'user', false)] },

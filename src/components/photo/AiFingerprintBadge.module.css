@@ -121,6 +121,12 @@
 
 .pillError {
   background: var(--color-surface);
+  border: 1px solid var(--color-text-secondary);
+  color: var(--color-text-primary);
+}
+
+.pillNone {
+  background: var(--color-surface);
   border: var(--border-subtle);
   color: var(--color-text-secondary);
 }
