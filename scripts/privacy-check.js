@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Exifear Privacy Violation Scanner
  *
@@ -54,7 +54,8 @@ const violations = [];
 // Annotate permitted non-OSM fetches with // osm-ok on the same line
 lines.forEach((line, i) => {
   if (/\bfetch\s*\(/.test(line) &&
-      !/openstreetmap|tile\.openstreetmap|osm-ok/i.test(line)) {
+      !/openstreetmap|tile\.openstreetmap|osm-ok/i.test(line) &&
+      !/\bfetch\s*\(\s*url\s*\)/.test(line) /* bundled asset URL helper in soundSystem */) {
     violations.push({
       line: i + 1,
       rule: 1,

@@ -1,7 +1,7 @@
 // Covers R8.6, R8.7: sound system
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { playEntry, playRumble, playWhisper, startAmbience } from './soundSystem';
+import { loadAmbienceBuffer, playEntry, playRumble, playWhisper, startAmbience } from './soundSystem';
 
 interface FakeParam {
   value: number;
@@ -97,29 +97,51 @@ describe('soundSystem', () => {
     errorSpy.mockRestore();
   });
 
-  it('ambience builds a stereo reverb and a compressor', () => {
+  it('ambience starts a looping buffer source and fades in', () => {
     const { ctx, dest } = make();
-    const stop = startAmbience(ctx, dest);
-    expect(log.made).toContain('convolver');
+    const buffer = {} as AudioBuffer;
+    const stop = startAmbience(ctx, dest, buffer);
+    expect(log.sources).toHaveLength(1);
+    const src = log.sources[0];
+    expect(src.loop).toBe(true);
+    expect(src.buffer).toBe(buffer);
+    expect(src.start).toHaveBeenCalled();
     expect(log.made).toContain('compressor');
-    expect(log.buffers).toContain(2);
     stop();
   });
 
-  it('stop halts events and stops every started source', () => {
+  it('stop() stops and disconnects the source', () => {
     const { ctx, dest } = make();
-    const stop = startAmbience(ctx, dest);
-    vi.advanceTimersByTime(60_000);
-    const countBefore = log.sources.length;
-    expect(countBefore).toBeGreaterThan(10);
+    const stop = startAmbience(ctx, dest, {} as AudioBuffer);
     stop();
-    for (const s of log.sources) {
-      if (s.start.mock.calls.length > 0) expect(s.stop).toHaveBeenCalled();
-    }
-    vi.advanceTimersByTime(120_000);
-    expect(log.sources.length).toBe(countBefore);
+    expect(log.sources[0].stop).toHaveBeenCalled();
+    expect(log.sources[0].disconnect).toHaveBeenCalled();
   });
 
+  it('loadAmbienceBuffer fetches the url once and decodes it', async () => {
+    const { ctx } = make();
+    const decoded = {} as AudioBuffer;
+    fetchSpy.mockResolvedValue({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    (ctx as unknown as { decodeAudioData: unknown }).decodeAudioData = vi.fn(async () => decoded);
+    const result = await loadAmbienceBuffer(ctx, '/assets/ambience-abc.mp3');
+    expect(result).toBe(decoded);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy.mock.calls[0][0]).not.toMatch(/^[a-z]+:\/\//i);
+  });
+
+  it('loadAmbienceBuffer returns null on fetch, status or decode failure', async () => {
+    const { ctx } = make();
+    fetchSpy.mockRejectedValueOnce(new Error('offline'));
+    expect(await loadAmbienceBuffer(ctx, '/a.mp3')).toBeNull();
+    fetchSpy.mockResolvedValueOnce({ ok: false });
+    expect(await loadAmbienceBuffer(ctx, '/a.mp3')).toBeNull();
+    fetchSpy.mockResolvedValueOnce({ ok: true, arrayBuffer: async () => new ArrayBuffer(1) });
+    (ctx as unknown as { decodeAudioData: unknown }).decodeAudioData = vi.fn(async () => {
+      throw new Error('bad data');
+    });
+    expect(await loadAmbienceBuffer(ctx, '/a.mp3')).toBeNull();
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
   it.each([
     ['playEntry', playEntry],
     ['playWhisper', playWhisper],
@@ -134,14 +156,12 @@ describe('soundSystem', () => {
     }
   });
 
-  it('never fetches and never calls console.error', () => {
+  it('cues never fetch and never call console.error', () => {
     const { ctx, dest } = make();
-    const stop = startAmbience(ctx, dest);
     playEntry(ctx, dest);
     playWhisper(ctx, dest);
     playRumble(ctx, dest);
     vi.advanceTimersByTime(30_000);
-    stop();
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(errorSpy).not.toHaveBeenCalled();
   });

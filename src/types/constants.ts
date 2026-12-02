@@ -79,21 +79,12 @@ export const GEOCODE_COORD_DECIMALS = 5;
 export const SOUND_MASTER_GAIN = 0.6;
 /** Master gain ramp time (s) on mute/unmute. */
 export const SOUND_RAMP_S = 0.3;
-/** Peak ambience gain; times SOUND_MASTER_GAIN gives about -10.5 dBFS. */
-export const AMBIENCE_GAIN = 0.5;
+/** Peak ambience gain; times SOUND_MASTER_GAIN gives about -12 dBFS for a full-scale file. */
+export const AMBIENCE_GAIN = 0.4;
+/** Scale applied to the synthesised cue levels so they sit under the recording (-40%). */
+export const CUE_GAIN_SCALE = 0.6;
 /** Ambience fade-in time (s). */
 export const AMBIENCE_FADE_IN_S = 3;
-/** Random distant event interval range (ms). */
-export const AMBIENCE_EVENT_MIN_MS = 7000;
-export const AMBIENCE_EVENT_MAX_MS = 16000;
-/** Heartbeat tempo (BPM) and phase timings (s): silent, fade in, hold, fade out. */
-export const HEARTBEAT_BPM = 55;
-export const HEARTBEAT_SILENT_S = 10;
-export const HEARTBEAT_FADE_IN_S = 25;
-export const HEARTBEAT_HOLD_S = 20;
-export const HEARTBEAT_FADE_OUT_S = 20;
-/** Peak heartbeat level inside the ambience mix. */
-export const HEARTBEAT_LEVEL = 0.55;
 /** Length (s) of the generated reverb impulse response. */
 export const REVERB_IMPULSE_S = 3;
 /** Wet level of the shared reverb. */

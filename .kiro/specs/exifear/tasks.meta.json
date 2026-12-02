@@ -1024,6 +1024,18 @@
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1796194214569
       }
+    ],
+    "7.12 Replace the synthesised drone with the bundled recorded ambience": [
+      {
+        "executionId": "8e10f91e-9c85-42e3-afc4-373c7486e1fc",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796194743325
+      },
+      {
+        "executionId": "8e10f91e-9c85-42e3-afc4-373c7486e1fc",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796194943776
+      }
     ]
   }
 }

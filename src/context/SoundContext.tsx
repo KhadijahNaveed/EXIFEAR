@@ -1,8 +1,10 @@
-// Covers R8.6, R8.7: synthesised Web Audio sound system, lazily created, driven by isMuted
+// Covers R8.6, R8.7: Web Audio sound system (bundled ambience recording + synthesised cues), lazily created, driven by isMuted
 
 import React, { createContext, useCallback, useContext, useEffect, useRef } from 'react';
 import { useAppContext } from './AppContext';
+import ambienceUrl from '../assets/sounds/ambience.mp3';
 import {
+  loadAmbienceBuffer,
   playEntry,
   playRumble,
   playWhisper,
@@ -34,6 +36,8 @@ export function SoundProvider({ children }: SoundProviderProps): React.ReactElem
   const audioCtxRef = useRef<AudioContext | null>(null);
   const masterGainRef = useRef<GainNode | null>(null);
   const stopAmbienceRef = useRef<(() => void) | null>(null);
+  const bufferRef = useRef<AudioBuffer | null>(null);
+  const loadingRef = useRef(false);
   const entryPlayedRef = useRef(false);
   const mutedRef = useRef(isMuted);
   mutedRef.current = isMuted;
@@ -90,7 +94,22 @@ export function SoundProvider({ children }: SoundProviderProps): React.ReactElem
         master.gain.setValueAtTime(master.gain.value, now);
         master.gain.linearRampToValueAtTime(SOUND_MASTER_GAIN, now + SOUND_RAMP_S);
         if (stopAmbienceRef.current === null) {
-          stopAmbienceRef.current = startAmbience(ctx, master);
+          if (bufferRef.current !== null) {
+            stopAmbienceRef.current = startAmbience(ctx, master, bufferRef.current);
+          } else if (!loadingRef.current) {
+            loadingRef.current = true;
+            void loadAmbienceBuffer(ctx, ambienceUrl).then((buffer) => {
+              loadingRef.current = false;
+              if (buffer === null) return;
+              bufferRef.current = buffer;
+              if (mutedRef.current || stopAmbienceRef.current !== null) return;
+              try {
+                stopAmbienceRef.current = startAmbience(ctx, master, buffer);
+              } catch {
+                // ambience stays silent
+              }
+            });
+          }
         }
         if (!entryPlayedRef.current) {
           entryPlayedRef.current = true;

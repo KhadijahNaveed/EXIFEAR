@@ -559,12 +559,12 @@ Two stages, both local with no network.
 ### 7. Sound System (soundSystem.ts)
 
 ```
-All sounds are synthesised with the Web Audio API in src/modules/soundSystem.ts.
-There are no audio files and no network requests.
+Ambience is the bundled recording src/assets/sounds/ambience.mp3 (Pixabay Content License).
+Cues are synthesised with the Web Audio API. The only fetch is the app's own bundled mp3 URL.
 
 AudioContext is created lazily in initAudio(), called from the MuteToggle click
 (a user gesture), so the autoplay policy is satisfied. Default: isMuted = true,
-so no AudioContext exists until the first unmute.
+so no AudioContext exists and nothing is fetched until the first unmute.
 
 SoundContext follows isMuted. Unmute: resume, ramp the master GainNode to
 SOUND_MASTER_GAIN over ~0.3 s, start startAmbience() and play 'entry_load'
@@ -572,14 +572,14 @@ once per session. Mute: ramp to 0, then stop the ambience and suspend the contex
 
 Bus: a per-AudioContext ConvolverNode (generated 3 s stereo decaying-noise impulse)
 with wet/dry sends, then a DynamicsCompressorNode limiter, then the master gain.
-Ambience (about -10.5 dBFS, 3 s fade-in): dissonant 110-440 Hz pad (minor second,
-tritone, detune beating, breathing 400-1800 Hz lowpass), quiet 55 Hz sub, band-limited
-wind, a 55 BPM heartbeat that fades in over 25 s and out over 20 s, and a random
-distant event every 7-16 s (metal scrape, reversed whisper, detuned music box),
-never the same twice in a row. The stop function clears all timers and nodes.
+Ambience: on first unmute SoundContext calls loadAmbienceBuffer(ctx, url) (fetch, then
+decodeAudioData), caches the buffer for the session and plays it through startAmbience(ctx,
+dest, buffer): a looping AudioBufferSourceNode, own gain AMBIENCE_GAIN (about -12 dBFS),
+3 s fade-in, dry through the limiter. A failed fetch or decode means no ambience and no
+error output; cues still work. stop() stops and disconnects the source.
 Cues: 'entry_load' = stick-slip door creak then reverberant boom (~2.5 s),
 'gps_hover' = two-formant breathy whisper, random pan (~0.7 s), 'analysis_done' =
-deep hit plus rising dissonant saw swell (~3 s). Tunables live in constants.ts.
+deep hit plus rising dissonant saw swell (~3 s), scaled by CUE_GAIN_SCALE (0.6) to sit under the recording. Tunables live in constants.ts.
 ```
 
 ---

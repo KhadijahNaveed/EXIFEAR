@@ -343,6 +343,11 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - Redesign the entry, whisper and rumble cues; keep everything synthesised, local, muted by default and stopped on mute
     - _Requirements: R8.6, R8.7_
 
+  - [x] 7.12 Replace the synthesised drone with the bundled recorded ambience
+    - Play `src/assets/sounds/ambience.mp3` (Pixabay Content License, bundled, same origin) as a seamless loop through the master gain after the first unmute; fade in and out; muted by default
+    - Remove the synthesised pad, wind, sub and heartbeat layers that sound like a fan; keep the short cues (entry, whisper, rumble) quieter on top
+    - _Requirements: R8.6, R8.7_
+
 - [ ] 8. Checkpoint — ghost intelligence
   - Confirm story engine selects the correct template, all placeholders are substituted, ghost animates during reveal and idles after, inference labels appear on the detail view, eye indicators display correctly on the grid, and all property tests pass. Ask the user if any questions arise.
 

@@ -16,10 +16,18 @@ interface FakeParam {
   exponentialRampToValueAtTime: ReturnType<typeof vi.fn>;
 }
 
-const created: { ctx: number; oscStarts: number; gains: FakeParam[] } = {
+const created: {
+  ctx: number;
+  oscStarts: number;
+  gains: FakeParam[];
+  sources: ReturnType<typeof makeNode>[];
+  decode: (data: ArrayBuffer) => Promise<unknown>;
+} = {
   ctx: 0,
   oscStarts: 0,
   gains: [],
+  sources: [],
+  decode: async () => undefined,
 };
 
 function makeParam(): FakeParam {
@@ -47,6 +55,8 @@ function makeNode(extra: Record<string, unknown> = {}) {
     ratio: makeParam(),
     attack: makeParam(),
     release: makeParam(),
+    loop: false,
+    buffer: null as unknown,
     ...extra,
   };
 }
@@ -81,7 +91,12 @@ class FakeAudioContext {
     return makeNode();
   }
   createBufferSource() {
-    return makeNode();
+    const n = makeNode();
+    created.sources.push(n);
+    return n;
+  }
+  decodeAudioData(data: ArrayBuffer) {
+    return created.decode(data);
   }
   createConvolver() {
     return makeNode();
@@ -122,8 +137,10 @@ describe('sound system', () => {
     created.ctx = 0;
     created.oscStarts = 0;
     created.gains = [];
+    created.sources = [];
+    created.decode = vi.fn(async () => ({ decoded: true }));
     vi.stubGlobal('AudioContext', FakeAudioContext);
-    fetchSpy = vi.fn();
+    fetchSpy = vi.fn(async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(4) }));
     vi.stubGlobal('fetch', fetchSpy);
     errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
   });
@@ -139,17 +156,68 @@ describe('sound system', () => {
     expect(created.ctx).toBe(0);
   });
 
-  it('unmuting creates the context, ramps gain up and starts the ambience', async () => {
-    setup();
+  async function unmute(): Promise<void> {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /unmute/i }));
     });
+  }
+
+  function loopSources() {
+    return created.sources.filter(
+      (s) => s.loop === true && (s.buffer as { decoded?: boolean } | null)?.decoded === true,
+    );
+  }
+
+  it('unmuting creates the context, ramps gain up and starts a looping ambience', async () => {
+    setup();
+    await unmute();
     expect(created.ctx).toBe(1);
-    expect(created.oscStarts).toBeGreaterThanOrEqual(2);
-    const master = created.gains[0];
-    expect(master.linearRampToValueAtTime).toHaveBeenCalledWith(SOUND_MASTER_GAIN, expect.any(Number));
+    expect(created.gains[0].linearRampToValueAtTime).toHaveBeenCalledWith(SOUND_MASTER_GAIN, expect.any(Number));
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(String(fetchSpy.mock.calls[0][0])).not.toMatch(/^[a-z]+:\/\//i);
+    expect(String(fetchSpy.mock.calls[0][0])).toMatch(/ambience.*\.mp3$/);
+    expect(created.decode as unknown as ReturnType<typeof vi.fn>).toHaveBeenCalledTimes(1);
+    const loops = loopSources();
+    expect(loops).toHaveLength(1);
+    expect(loops[0].start).toHaveBeenCalled();
   });
 
+  it('re-muting and unmuting does not fetch again', async () => {
+    setup();
+    await unmute();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^mute/i }));
+      await new Promise((r) => setTimeout(r, 450));
+    });
+    await unmute();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(created.decode as unknown as ReturnType<typeof vi.fn>).toHaveBeenCalledTimes(1);
+  });
+
+  it('a failed fetch means no ambience, no throw and no console.error', async () => {
+    fetchSpy.mockRejectedValue(new Error('offline'));
+    setup();
+    await unmute();
+    expect(created.ctx).toBe(1);
+    expect(loopSources()).toHaveLength(0);
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('a decode failure means no ambience, and cues still play', async () => {
+    created.decode = vi.fn(async () => {
+      throw new Error('bad data');
+    });
+    let play: (n: 'gps_hover') => void = () => undefined;
+    setup((p) => {
+      play = p;
+    });
+    await unmute();
+    expect(loopSources()).toHaveLength(0);
+    const before = created.sources.length;
+    play('gps_hover');
+    expect(created.sources.length).toBeGreaterThan(before);
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
   it('muting ramps the gain down to 0', async () => {
     setup();
     await act(async () => {
@@ -170,12 +238,10 @@ describe('sound system', () => {
     expect(created.ctx).toBe(0);
   });
 
-  it('never fetches and never calls console.error', async () => {
+  it('fetches nothing and creates no context while muted', () => {
     setup();
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /unmute/i }));
-    });
     expect(fetchSpy).not.toHaveBeenCalled();
+    expect(created.ctx).toBe(0);
     expect(errorSpy).not.toHaveBeenCalled();
   });
 });
