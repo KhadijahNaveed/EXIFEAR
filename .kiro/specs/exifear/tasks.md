@@ -470,6 +470,12 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - **Validates: Requirements R12.4**
     - Co-locate in `src/components/photo/AiFingerprintBadge.property.test.ts`
 
+  - [x] 15.5 Make photo details and the AI fingerprint check visible
+    - Add a "View details" button to every photo grid card; make Ghost Speaks thumbnails link to `/photos/:id`; show the Ghost Speaks next-step buttons immediately, not only after the story finishes
+    - Add a "Scan for AI fingerprints" button on the Photo Grid (all photos) and on the photo detail screen (one photo) that re-runs the inspection with a visible scanning state
+    - Show an AI scan summary on the grid and the AI status on every card (none found, marker found, check failed)
+    - _Requirements: R4.4, R12.2, R12.3, R12.5_
+
 - [ ] 16. Checkpoint — C2PA inspection
   - Confirm all five AI tool name patterns trigger detection, C2PA claim presence alone triggers detection, `status: 'error'` renders the error notice without either positive/negative badge, and disclosure text is present for all three statuses. Ask the user if any questions arise.
 
