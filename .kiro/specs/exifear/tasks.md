@@ -233,6 +233,12 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - Co-locate in `e2e/landing.spec.ts`
     - _Requirements: R1.6, R8.8, R15.3_
 
+  - [x] 19.11 Replace template branding with an Exifear logo
+    - Design `public/favicon.svg` as a small red glowing ghost eye on near-black that stays legible at 16 px; add an `apple-touch-icon` PNG-free fallback via the same SVG where supported
+    - Set the page title to "EXIFEAR — What your photos reveal", add a meta description and a dark `theme-color`
+    - Delete the unused Vite/React template assets (`public/icons.svg`, `src/assets/vite.svg`, `src/assets/react.svg`) after confirming nothing references them
+    - _Requirements: R8.1_
+
 - [ ] 20. Checkpoint — landing page
   - Confirm the flashlight code is gone, fonts load from the app's origin, navigation is hidden until photos load, the fog is layered and text stays legible, and all five sections render with Demo Data labels. Ensure `npm run build` and `npm test` pass. Ask the user if any questions arise.
 
