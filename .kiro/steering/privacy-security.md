@@ -4,13 +4,13 @@ These rules are non-negotiable. Any change that would violate them must be expli
 
 ## Core Invariant: No Photo Data Leaves the Browser
 1. Photo binary data, file names, extracted EXIF fields, and inferred location labels must never be passed to `fetch()`, `XMLHttpRequest`, `WebSocket`, `navigator.sendBeacon()`, or any equivalent outbound channel. The only exception is rule 13: a photo's GPS latitude and longitude (and nothing else) may go to Google Geocoding v4 after the user consents.
-2. The only permitted outbound network requests are (a) the Google Maps JavaScript API script and its map tiles, loaded by `src/components/map/` through `@googlemaps/js-api-loader` only after the user has acknowledged the map disclosure notice, and (b) Google Geocoding API v4 reverse lookups of latitude and longitude made by `src/modules/geocoder.ts`, only after the user chose "Reveal place names". The Landing_Page makes neither.
-2a. Every other asset (fonts, icons, images, sounds, scripts, stylesheets) must be bundled with the app and served from its own origin. Never reference Google Fonts, a CDN, or any remote URL in HTML, CSS, or code. The single exception is the Google Maps JavaScript API, loaded at runtime by the loader package on the Map screen only (never from `index.html`, never on the Landing_Page). Fonts come from the `@fontsource/*` packages. After `npm run build`, `dist/` must contain no `fonts.googleapis.com` or `fonts.gstatic.com` reference.
+2. The only permitted outbound network requests are (a) the Google Maps JS API script and tiles requested in `src/components/map/` only on the Map screen after the user has acknowledged the map disclosure notice, and (b) Google Geocoding API v4 reverse lookups of latitude and longitude made by `src/modules/geocoder.ts`, only after the user chose "Reveal place names". The Landing_Page makes neither.
+2a. Every other asset (fonts, icons, images, sounds, scripts, stylesheets) must be bundled with the app and served from its own origin. Never reference Google Fonts, a CDN, or any remote URL in HTML, CSS, or code. The only remote script is the Google Maps JS API, and the only remote assets are its tiles, on the Map screen after acknowledgement (never from `index.html`, never on the Landing_Page). Fonts come from the `@fontsource/*` packages. After `npm run build`, `dist/` must contain no `fonts.googleapis.com` or `fonts.gstatic.com` reference.
 3. If `exifr`, Canvas, or FileReader throws an error, the error handler must display a local message via the reducer. It must not make a network call or log sensitive data to an external service.
 
 ## Map Disclosure
-4. The map notice modal must be shown and dismissed by the user before the Google Maps script or any map tile is requested. `MapView` must not be mounted until the user clicks "I understand."
-5. The disclosure text must include: "The map is loaded from Google Maps. This reveals the approximate area you are viewing to Google."
+4. The map notice modal must be shown and dismissed by the user before any map tile is requested. `MapView` (Google Maps) must not be mounted until the user clicks "I understand."
+5. The disclosure text must include, exactly: "The map is loaded from Google Maps. This reveals the approximate area you are viewing to Google."
 
 ## Sample Data
 6. All GPS coordinates in the ten bundled sample photos must be synthetic. Use coordinates that do not correspond to any private residential address. Document the chosen coordinates in `src/assets/samples/README.md`.

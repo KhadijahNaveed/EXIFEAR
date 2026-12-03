@@ -591,7 +591,7 @@
         "timestamp": 1795761410957
       }
     ],
-    "9.1 Implement OSM notice modal": [
+    "9.1 Implement map notice modal": [
       {
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
@@ -881,6 +881,16 @@
         "executionId": "6f896eeb-fbe4-4c6f-8649-22ee3d4c5b5a",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1795761412392
+      },
+      {
+        "executionId": "f2ee481b-219a-4942-aa4d-d518379496d8",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796236358909
+      },
+      {
+        "executionId": "f2ee481b-219a-4942-aa4d-d518379496d8",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796236476476
       }
     ],
     "17.4 Run all property tests and confirm all pass": [
@@ -1047,6 +1057,35 @@
         "executionId": "fc8eed27-8303-44a0-8ce6-213fb011b7dc",
         "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
         "timestamp": 1796195542387
+      }
+    ],
+    "9.8 Google Maps with map, satellite, hybrid and terrain views": [
+      {
+        "executionId": "4457ce09-a2a7-4d65-8ed1-76f83c713292",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796307153089
+      },
+      {
+        "executionId": "4457ce09-a2a7-4d65-8ed1-76f83c713292",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796307581523
+      }
+    ],
+    "9.9 Make Google Maps the only map provider, add the Apache 2.0 licence and a full README": [
+      {
+        "executionId": "25ae13ce-dace-4f1e-9ea9-76a5e97cd688",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796308078222
+      },
+      {
+        "executionId": "11bc7036-4b36-4f56-9d06-f52a84f3579b",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796309352707
+      },
+      {
+        "executionId": "4cb2b4d1-a6f0-4e06-adda-56561719a40d",
+        "chatSessionId": "sess_0e8465b4-3eb4-4c25-9d53-8662a00da538",
+        "timestamp": 1796314844249
       }
     ]
   }

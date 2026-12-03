@@ -19,7 +19,7 @@ const initialState: AppState = {
   story: null,
   aiFingerprintResults: {},
   isSampleSession: false,
-  osmNoticeAcknowledged: false,
+  mapNoticeAcknowledged: false,
   geocodeConsent: 'unknown',
   isMuted: true,
   warnings: [],
@@ -115,8 +115,8 @@ function reducer(state: AppState, action: Action): AppState {
         }),
       };
 
-    case 'OSM_NOTICE_ACK':
-      return { ...state, osmNoticeAcknowledged: true };
+    case 'MAP_NOTICE_ACK':
+      return { ...state, mapNoticeAcknowledged: true };
 
     case 'GEOCODE_CONSENT':
       return { ...state, geocodeConsent: action.consent };

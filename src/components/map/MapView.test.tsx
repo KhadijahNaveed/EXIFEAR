@@ -1,91 +1,28 @@
-// Covers R5.1, R5.2, R5.4, R5.5, R1.4: Google map
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, cleanup, waitFor, act } from '@testing-library/react';
+// Covers R5.4: Google-only map, no-key message and load failure message
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { render, screen, cleanup, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
-import { MarkerClusterer } from '@googlemaps/markerclusterer';
 import type { Photo } from '../../types';
-import MapView from './MapView';
+import MapView, { NO_KEY_MESSAGE } from './MapView';
 
-vi.mock('@googlemaps/js-api-loader', () => ({
-  setOptions: vi.fn(),
-  importLibrary: vi.fn(),
+let googleOnError: ((reason: string) => void) | undefined;
+
+vi.mock('./GoogleMapView', () => ({
+  default: ({ onError }: { onError?: (reason: string) => void }) => {
+    googleOnError = onError;
+    return <div data-testid="google-view" />;
+  },
 }));
 
-const clusterer = { clearMarkers: vi.fn() };
-vi.mock('@googlemaps/markerclusterer', () => ({
-  MarkerClusterer: vi.fn(),
-}));
+const photos: Photo[] = [];
 
-interface FakeMarker {
-  listeners: Record<string, () => void>;
-  addListener: (name: string, cb: () => void) => void;
-  setMap: () => void;
-}
-
-let createdMarkers: FakeMarker[] = [];
-
-function installGoogle(): void {
-  class FakeMap {
-    fitBounds = vi.fn();
-    getZoom = vi.fn(() => 5);
-    setZoom = vi.fn();
-  }
-  class FakeMarkerImpl implements FakeMarker {
-    listeners: Record<string, () => void> = {};
-    constructor() {
-      createdMarkers.push(this);
-    }
-    addListener(name: string, cb: () => void): void {
-      this.listeners[name] = cb;
-    }
-    setMap(): void {}
-  }
-  class FakeBounds {
-    extend = vi.fn();
-  }
-  (globalThis as unknown as { google: unknown }).google = {
-    maps: {
-      Map: FakeMap,
-      Marker: FakeMarkerImpl,
-      LatLngBounds: FakeBounds,
-      event: { clearInstanceListeners: vi.fn(), addListenerOnce: vi.fn() },
-    },
-  };
-}
-
-function makePhoto(id: string, lat: number, lng: number): Photo {
-  return {
-    id,
-    file: new File(['x'], `${id}.jpg`, { type: 'image/jpeg' }),
-    objectUrl: `blob:${id}`,
-    source: 'sample',
-    metadata: { c2paClaimPresent: false, rawXmpFields: {}, gps: { latitude: lat, longitude: lng } },
-    cleanStatus: 'idle',
-  };
-}
-
-function renderMap(photos: Photo[], onSelect = vi.fn()) {
+function renderView() {
   return render(
     <MemoryRouter>
-      <MapView photos={photos} onSelectPhoto={onSelect} />
+      <MapView photos={photos} onSelectPhoto={vi.fn()} />
     </MemoryRouter>,
   );
 }
-
-beforeEach(() => {
-  createdMarkers = [];
-  installGoogle();
-  vi.mocked(importLibrary).mockReset();
-  vi.mocked(importLibrary).mockResolvedValue({} as never);
-  vi.mocked(setOptions).mockReset();
-  clusterer.clearMarkers.mockReset();
-  vi.mocked(MarkerClusterer).mockReset();
-  vi.mocked(MarkerClusterer).mockImplementation(function () {
-    return clusterer as never;
-  } as never);
-  vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
-});
 
 afterEach(() => {
   cleanup();
@@ -93,49 +30,26 @@ afterEach(() => {
 });
 
 describe('MapView', () => {
-  it('shows a message and never calls the loader without a key', () => {
+  it('shows a message with a photos link and no map without a key', () => {
     vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', '');
-    renderMap([makePhoto('a', 1, 2)]);
-    expect(screen.getByText('Map unavailable: no Google Maps key is configured.')).toBeTruthy();
-    expect(importLibrary).not.toHaveBeenCalled();
-  });
-
-  it('creates one marker per photo and passes all to the clusterer', async () => {
-    renderMap([makePhoto('a', 1, 2), makePhoto('b', 1, 2), makePhoto('c', 3, 4)]);
-    await waitFor(() => expect(MarkerClusterer).toHaveBeenCalledTimes(1));
-    expect(createdMarkers).toHaveLength(3);
-    const args = vi.mocked(MarkerClusterer).mock.calls[0][0];
-    expect(args.markers).toHaveLength(3);
-  });
-
-  it('calls onSelectPhoto when a marker is clicked', async () => {
-    const onSelect = vi.fn();
-    renderMap([makePhoto('a', 1, 2)], onSelect);
-    await waitFor(() => expect(createdMarkers).toHaveLength(1));
-    createdMarkers[0].listeners.click();
-    expect(onSelect).toHaveBeenCalledWith('a');
-  });
-
-  it('shows an error when the loader rejects', async () => {
-    vi.mocked(importLibrary).mockRejectedValue(new Error('network down'));
-    renderMap([makePhoto('a', 1, 2)]);
-    expect(await screen.findByText(/The map could not load: network down\./)).toBeTruthy();
+    renderView();
+    expect(screen.getByText(NO_KEY_MESSAGE)).toBeTruthy();
     expect(screen.getByRole('link').getAttribute('href')).toBe('/photos');
+    expect(screen.queryByTestId('google-view')).toBeNull();
   });
 
-  it('shows an error when gm_authFailure is called', async () => {
-    renderMap([makePhoto('a', 1, 2)]);
-    await waitFor(() => expect(MarkerClusterer).toHaveBeenCalled());
-    act(() => {
-      window.gm_authFailure?.();
-    });
-    expect(await screen.findByText(/The map could not load:/)).toBeTruthy();
+  it('renders the Google map with a key', () => {
+    vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+    renderView();
+    expect(screen.getByTestId('google-view')).toBeTruthy();
   });
 
-  it('clears the clusterer on unmount', async () => {
-    const { unmount } = renderMap([makePhoto('a', 1, 2)]);
-    await waitFor(() => expect(MarkerClusterer).toHaveBeenCalled());
-    unmount();
-    expect(clusterer.clearMarkers).toHaveBeenCalled();
+  it('shows an error message with a photos link when Google reports a failure', () => {
+    vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'test-key');
+    renderView();
+    act(() => googleOnError?.('boom'));
+    expect(screen.getByText('The map could not load: boom. Your photo data is still shown in the photo grid.')).toBeTruthy();
+    expect(screen.getByRole('link').getAttribute('href')).toBe('/photos');
+    expect(screen.queryByTestId('google-view')).toBeNull();
   });
 });

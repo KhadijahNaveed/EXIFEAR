@@ -1,15 +1,15 @@
-// Covers R1.4: OpenStreetMap disclosure
+// Covers R1.4: Google Maps disclosure
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
-import OsmNoticeModal, { OSM_DISCLOSURE } from './OsmNoticeModal';
+import MapNoticeModal, { GOOGLE_DISCLOSURE } from './MapNoticeModal';
 
 afterEach(() => cleanup());
 
-describe('OsmNoticeModal', () => {
-  it('renders the exact disclosure sentence and dialog semantics', () => {
-    render(<OsmNoticeModal onAcknowledge={() => undefined} />);
-    expect(screen.getByText(OSM_DISCLOSURE)).toBeTruthy();
-    expect(OSM_DISCLOSURE).toBe(
+describe('MapNoticeModal', () => {
+  it('renders the exact Google disclosure sentence and dialog semantics', () => {
+    render(<MapNoticeModal onAcknowledge={() => undefined} />);
+    expect(screen.getByText(GOOGLE_DISCLOSURE)).toBeTruthy();
+    expect(GOOGLE_DISCLOSURE).toBe(
       'The map is loaded from Google Maps. This reveals the approximate area you are viewing to Google.',
     );
     const dialog = screen.getByRole('dialog');
@@ -19,27 +19,27 @@ describe('OsmNoticeModal', () => {
   });
 
   it('moves initial focus into the dialog', () => {
-    render(<OsmNoticeModal onAcknowledge={() => undefined} />);
+    render(<MapNoticeModal onAcknowledge={() => undefined} />);
     expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
   });
 
   it('calls onAcknowledge for "I understand"', () => {
     const onAcknowledge = vi.fn();
-    render(<OsmNoticeModal onAcknowledge={onAcknowledge} />);
+    render(<MapNoticeModal onAcknowledge={onAcknowledge} />);
     fireEvent.click(screen.getByRole('button', { name: 'I understand' }));
     expect(onAcknowledge).toHaveBeenCalledTimes(1);
   });
 
   it('calls onCancel for "Not now" and Escape', () => {
     const onCancel = vi.fn();
-    render(<OsmNoticeModal onAcknowledge={() => undefined} onCancel={onCancel} />);
+    render(<MapNoticeModal onAcknowledge={() => undefined} onCancel={onCancel} />);
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
     expect(onCancel).toHaveBeenCalledTimes(2);
   });
 
   it('traps focus with Tab and Shift+Tab', () => {
-    render(<OsmNoticeModal onAcknowledge={() => undefined} />);
+    render(<MapNoticeModal onAcknowledge={() => undefined} />);
     const dialog = screen.getByRole('dialog');
     const last = screen.getByRole('button', { name: 'Not now' });
     const first = screen.getByRole('button', { name: 'I understand' });

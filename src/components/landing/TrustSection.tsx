@@ -1,4 +1,4 @@
-// Covers R15.9: local processing, OSM disclosure and cleaning caveat
+// Covers R15.9: local processing, Google Maps disclosure and cleaning caveat
 
 import type { ReactNode } from 'react';
 
@@ -57,8 +57,8 @@ export default function TrustSection() {
           </span>
           <div className={styles.body}>
             <p className={styles.text}>
-              Map tiles are fetched from OpenStreetMap. This reveals the approximate area you
-              are viewing to OpenStreetMap&apos;s tile servers.
+              The map is loaded from Google Maps. This reveals the approximate area you are
+              viewing to Google.
             </p>
             <p className={styles.note}>You&apos;ll be asked before the map loads.</p>
           </div>

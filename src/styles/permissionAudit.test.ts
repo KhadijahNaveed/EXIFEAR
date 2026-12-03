@@ -46,8 +46,10 @@ describe('permission audit', () => {
     expect(hits, `Forbidden permission APIs found:\n${hits.join('\n')}`).toEqual([])
   })
 
-  it('MapView does not enable any geolocation feature', () => {
-    const text = readFileSync(join(root, 'src', 'components', 'map', 'MapView.tsx'), 'utf8')
-    expect(text.toLowerCase()).not.toContain('geolocation')
+  it('map views do not enable any geolocation feature', () => {
+    for (const name of ['MapView.tsx', 'GoogleMapView.tsx']) {
+      const text = readFileSync(join(root, 'src', 'components', 'map', name), 'utf8')
+      expect(text.toLowerCase()).not.toContain('geolocation')
+    }
   })
 })

@@ -1,4 +1,4 @@
-/* OsmNoticeModal — blocking disclosure dialog shown before any map tile request */
+/* MapNoticeModal — blocking disclosure dialog shown before any map tile request */
 
 .backdrop {
   position: fixed;

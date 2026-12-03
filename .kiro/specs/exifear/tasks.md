@@ -13,7 +13,7 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
 - [x] 0. Set up project scaffold and Kiro automation
   - [x] 0.1 Initialise Vite + React + TypeScript project and install dependencies
     - Run `npm create vite@latest . -- --template react-ts` in the workspace root
-    - Install runtime dependencies: `exifr`, `react-leaflet`, `leaflet`, `leaflet.markercluster`, `fast-check` (dev), `vitest` (dev), `@testing-library/react` (dev), `@playwright/test` (dev)
+    - Install runtime dependencies: `exifr`, `@googlemaps/js-api-loader`, `@googlemaps/markerclusterer`, `fast-check` (dev), `vitest` (dev), `@testing-library/react` (dev), `@playwright/test` (dev)
     - Add `"test": "vitest --run"` and `"build": "vite build"` scripts to `package.json`
     - Verify `vite build` exits with code 0 on a clean scaffold before any feature code is added
     - _Requirements: R14.5_
@@ -21,7 +21,7 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
   - [x] 0.2 Create Kiro steering files
     - Create `.kiro/steering/architecture.md` covering module boundaries, no-server-call rule, `useReducer`-based state management, and file/folder structure from the design
     - Create `.kiro/steering/visual-identity.md` covering the dark atmospheric palette, horror typography, fog/flashlight effects, and animation specifications
-    - Create `.kiro/steering/privacy-security.md` covering the local-only processing rule, no-transmission invariant, OSM tile disclosure requirement, and Canvas cleaning caveat
+    - Create `.kiro/steering/privacy-security.md` covering the local-only processing rule, no-transmission invariant, Google Maps disclosure requirement, and Canvas cleaning caveat
     - Create `.kiro/steering/testing-workflow.md` covering Vitest unit test conventions, fast-check property test file naming (`*.property.test.ts`), Playwright integration test conventions, and Git commit/branch rules
     - Each file must contain at least one specific rule statement for its topic
     - _Requirements: R14.2_
@@ -217,7 +217,7 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
 
   - [x] 19.8 Implement `HowItWorks`, `TrustSection` and `FinalCta`
     - `src/components/landing/HowItWorks.tsx`: ordered list of the three steps with one-sentence descriptions
-    - `src/components/landing/TrustSection.tsx`: reuse `PrivacyBanner`; add the exact OSM disclosure sentence (privacy rule 5) and the Canvas caveat sentence (privacy rule 9)
+    - `src/components/landing/TrustSection.tsx`: reuse `PrivacyBanner`; add the exact Google Maps disclosure sentence (privacy rule 5) and the Canvas caveat sentence (privacy rule 9)
     - `src/components/landing/FinalCta.tsx`: `FileDropZone variant="compact"`, `SamplePhotosButton`, link to `/prevention`, footer
     - _Requirements: R15.8, R15.9, R15.10, R15.11_
 
@@ -360,14 +360,14 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
 ### Phase 4 — Map and Details
 
 - [x] 9. Implement interactive map and photo detail view
-  - [x] 9.1 Implement OSM notice modal
-    - Create `src/components/ui/OsmNoticeModal.tsx` informing the user that the map is loaded from Google Maps and that the approximate area being viewed is revealed to Google
+  - [x] 9.1 Implement map notice modal
+    - Create `src/components/ui/MapNoticeModal.tsx` informing the user that the map is loaded from Google Maps and that the approximate area being viewed is revealed to Google
     - Show the modal once, the first time the user navigates to the Map screen, before any tile request is issued
-    - Dispatch `OSM_NOTICE_ACK` on dismissal; defer `MapView` mounting until acknowledged
+    - Dispatch `MAP_NOTICE_ACK` on dismissal; defer `MapView` mounting until acknowledged
     - _Requirements: R1.4_
 
   - [x] 9.2 Implement `MapView` with clustering
-    - Mount `MapView` inside the `data-testid="map-mount"` region of `MapScreen` (rendered only after OSM acknowledgement)
+    - Mount `MapView` inside the `data-testid="map-mount"` region of `MapScreen` (rendered only after map notice acknowledgement)
     - Create `src/components/map/MapView.tsx` using Google Maps via `@googlemaps/js-api-loader` (`setOptions` + `importLibrary`), loaded only after acknowledgement; show an error with a link to `/photos` if loading or the key fails
     - Cluster markers with `MarkerClusterer` from `@googlemaps/markerclusterer`; a clustered marker displays the count of overlapping photos when two or more share identical GPS coordinates
     - Support pan and zoom levels 0–21
@@ -387,8 +387,19 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - In `PhotoGridScreen` or via `AppContext`, trigger the `analysis_done` sound once after all extractions complete
     - _Requirements: R8.6_
 
+  - [x] 9.8 Google Maps with map, satellite, hybrid and terrain views
+    - Use `GoogleMapView` (Maps JavaScript API) when `VITE_GOOGLE_MAPS_API_KEY` is set; add map / satellite / hybrid / terrain switching; keep markers, clustering and the marker panel
+    - Without a key, or if Google fails to load, the Map screen explains it and links to the photo grid
+    - Update requirements, design, privacy rules, architecture and the Netlify CSP for Google Maps
+    - _Requirements: R1.4, R1.7, R5.1-R5.6_
+
+  - [x] 9.9 Make Google Maps the only map provider, add the Apache 2.0 licence and a full README
+    - Remove the alternative map provider, its packages, notice text, CSP entries and every reference in code, tests and docs; without a key the Map screen explains that a Google Maps key is required
+    - Add `LICENSE` (Apache 2.0) and `NOTICE` (Copyright 2026 Khadijah Naveed); set `license` in package.json; rewrite README.md
+    - _Requirements: R1.4, R1.7, R5.4_
+
 - [ ] 10. Checkpoint — map and details
-  - Confirm OSM notice fires before first tile load, map renders all GPS-tagged photos with correct clustering, detail panel opens on marker click, non-GPS photos show "No location data", and inference labels appear only when ≥ 3 GPS photos cluster. Ask the user if any questions arise.
+  - Confirm the Google Maps notice fires before first tile load, map renders all GPS-tagged photos with correct clustering, detail panel opens on marker click, non-GPS photos show "No location data", and inference labels appear only when ≥ 3 GPS photos cluster. Ask the user if any questions arise.
 
 ---
 
@@ -509,7 +520,7 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
     - Confirm zero unhandled promise rejections and zero `console.error` calls during the pipeline
     - _Requirements: R14.4_
 
-  - [ ] 17.3 Add Netlify / Vercel deployment config
+  - [x] 17.3 Add Netlify / Vercel deployment config
     - Create `netlify.toml` (or `vercel.json`) with build command `npm run build`, publish directory `dist`, and a redirect rule routing all paths to `index.html` for SPA routing
     - Confirm the build artefact in `dist/` loads correctly when served from the config's publish directory
 
@@ -519,7 +530,7 @@ Build Exifear as a browser-only single-page application using React 18, Vite, an
 
   - [ ]* 17.5 Write Playwright integration tests
     - Full upload → extract → map → clean pipeline with one real JPEG
-    - OSM notice appears before first tile load; tiles load after dismissal
+    - Google Maps notice appears before first tile load; tiles load after dismissal
     - Mute toggle state persists across screen transitions
     - Sample photos load and show "Demo Data" indicator on every metadata field value
     - SideNav and BottomNav are hidden before photos load; photo screen URLs redirect to `/`

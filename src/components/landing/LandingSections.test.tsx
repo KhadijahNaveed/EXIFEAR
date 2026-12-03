@@ -49,11 +49,11 @@ describe('landing sections', () => {
     expect(names).toEqual(['The Ghost Speaks', 'The Map', 'Blind the Ghost']);
   });
 
-  it('shows the OSM sentence and the cleaning caveat exactly', () => {
+  it('shows the Google Maps sentence and the cleaning caveat exactly', () => {
     renderAll();
     expect(
       screen.getByText(
-        "Map tiles are fetched from OpenStreetMap. This reveals the approximate area you are viewing to OpenStreetMap's tile servers.",
+        'The map is loaded from Google Maps. This reveals the approximate area you are viewing to Google.',
       ),
     ).toBeTruthy();
     expect(

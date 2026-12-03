@@ -1,4 +1,4 @@
-// Covers R5.1, R5.2, R5.4, R5.5, R1.4: Google map
+// Covers R5.1, R5.2, R5.4, R5.5, R1.4: Google Maps notice gating
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, act, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -35,7 +35,10 @@ function stubMatchMedia(): void {
 }
 
 beforeAll(() => stubMatchMedia());
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 function makePhoto(id: string, gps: boolean): Photo {
   return {
@@ -84,6 +87,7 @@ function dispatch(...actions: Action[]): void {
 
 describe('MapScreen', () => {
   it('shows the modal and no map mount before acknowledgement', () => {
+    vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', '');
     renderScreen();
     dispatch({ type: 'PHOTOS_LOADED', photos: [makePhoto('a', true)] });
     expect(screen.getByRole('heading', { name: 'Where your photos have been' })).toBeTruthy();
@@ -129,7 +133,7 @@ describe('MapScreen', () => {
     renderScreen();
     dispatch(
       { type: 'PHOTOS_LOADED', photos: [makePhoto('a', true), makePhoto('b', true)] },
-      { type: 'OSM_NOTICE_ACK' },
+      { type: 'MAP_NOTICE_ACK' },
     );
     expect(screen.queryByRole('dialog')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'select a' }));
@@ -143,7 +147,7 @@ describe('MapScreen', () => {
 
   it('requires acknowledgement again after RESET', () => {
     renderScreen();
-    dispatch({ type: 'PHOTOS_LOADED', photos: [makePhoto('a', true)] }, { type: 'OSM_NOTICE_ACK' });
+    dispatch({ type: 'PHOTOS_LOADED', photos: [makePhoto('a', true)] }, { type: 'MAP_NOTICE_ACK' });
     expect(screen.getByTestId('map-mount')).toBeTruthy();
     dispatch({ type: 'RESET' }, { type: 'PHOTOS_LOADED', photos: [makePhoto('b', true)] });
     expect(screen.queryByTestId('map-mount')).toBeNull();

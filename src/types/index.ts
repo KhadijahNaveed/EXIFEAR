@@ -118,7 +118,7 @@ export interface AppState {
   story: StoryResult | null;
   aiFingerprintResults: Record<string, AiFingerprintResult>; // keyed by photo.id
   isSampleSession: boolean;
-  osmNoticeAcknowledged: boolean;
+  mapNoticeAcknowledged: boolean;
   geocodeConsent: GeocodeConsent;
   isMuted: boolean;
   warnings: string[];       // upload validation warnings shown in the drop zone
@@ -134,7 +134,7 @@ export type Action =
   | { type: 'CLEAN_START'; photoId: string }
   | { type: 'CLEAN_DONE'; photoId: string; objectUrl: string; fileName?: string }
   | { type: 'CLEAN_ERROR'; photoId: string; error: string }
-  | { type: 'OSM_NOTICE_ACK' }
+  | { type: 'MAP_NOTICE_ACK' }
   | { type: 'GEOCODE_CONSENT'; consent: 'granted' | 'denied' }
   | { type: 'GEOCODE_START'; photoId: string }
   | { type: 'GEOCODE_DONE'; photoId: string; result: GeocodeResult }

@@ -7,7 +7,7 @@
  * report to stdout. Exit code is always 0 so the hook never blocks a save.
  *
  * Rules checked:
- *   Rule 1  – fetch() calls that are not OSM tile requests
+ *   Rule 1  – fetch() calls that are not Google Maps / Geocoding requests
  *   Rule 1  – XMLHttpRequest / sendBeacon / WebSocket usage
  *   Rule 10 – bare location declaratives ("your home", "you live at", etc.)
  *   Rule 11 – console.error() calls (must use dispatch SET_ERROR instead)
@@ -50,18 +50,18 @@ const lines = source.split('\n');
 /** @type {{ line: number; rule: number; message: string }[]} */
 const violations = [];
 
-// Rule 1a – fetch() that is not an OSM tile request
-// Annotate permitted non-OSM fetches with // osm-ok on the same line
+// Rule 1a – fetch() that is not a Google Maps or Geocoding request
+// Annotate permitted fetches with // google-ok on the same line
 lines.forEach((line, i) => {
   if (/\bfetch\s*\(/.test(line) &&
-      !/openstreetmap|tile\.openstreetmap|osm-ok/i.test(line) &&
+      !/maps\.googleapis\.com|geocode\.googleapis\.com|googleapis\.com|google-ok/i.test(line) &&
       !/\bfetch\s*\(\s*url\s*\)/.test(line) /* bundled asset URL helper in soundSystem */) {
     violations.push({
       line: i + 1,
       rule: 1,
       message:
         'fetch() detected — confirm no photo data or EXIF metadata is ' +
-        'in the request. If this is an OSM tile fetch add // osm-ok.',
+        'in the request. If this is a Google Maps or Geocoding request add // google-ok.',
     });
   }
 });

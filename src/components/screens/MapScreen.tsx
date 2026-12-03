@@ -6,7 +6,7 @@ import { useAppContext } from '../../context/AppContext';
 import { MIN_CLUSTER_PHOTOS } from '../../types/constants';
 import MapView from '../map/MapView';
 import MarkerDetailPanel from '../map/MarkerDetailPanel';
-import OsmNoticeModal from '../ui/OsmNoticeModal';
+import MapNoticeModal from '../ui/MapNoticeModal';
 import styles from './MapScreen.module.css';
 
 export default function MapScreen(): React.ReactElement {
@@ -42,7 +42,7 @@ export default function MapScreen(): React.ReactElement {
   return (
     <main className={styles.screen}>
       <h1 className={styles.heading}>Where your photos have been</h1>
-      {state.osmNoticeAcknowledged ? (
+      {state.mapNoticeAcknowledged ? (
         <div data-testid="map-mount" className={styles.mount}>
           <MapView photos={gpsPhotos} onSelectPhoto={setSelectedId} />
           {selected && (
@@ -56,8 +56,8 @@ export default function MapScreen(): React.ReactElement {
           )}
         </div>
       ) : (
-        <OsmNoticeModal
-          onAcknowledge={() => dispatch({ type: 'OSM_NOTICE_ACK' })}
+        <MapNoticeModal
+          onAcknowledge={() => dispatch({ type: 'MAP_NOTICE_ACK' })}
           onCancel={() => navigate('/ghost-speaks')}
         />
       )}

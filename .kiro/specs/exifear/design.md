@@ -2,9 +2,9 @@
 
 ## Overview
 
-Exifear is a single-page application that runs entirely in the browser. Users upload personal photographs (or load ten bundled sample photos), and the app extracts EXIF metadata, narrates privacy findings through an animated ghost character, plots photo locations on an interactive Leaflet map, infers location roles (home/work) from GPS clusters, and lets users strip metadata with the Canvas API. Photos and metadata stay on the device. The only outbound requests are OpenStreetMap tile requests (after an explicit acknowledgement) and optional Google reverse-geocode lookups that send only latitude and longitude (after explicit consent).
+Exifear is a single-page application that runs entirely in the browser. Users upload personal photographs (or load ten bundled sample photos), and the app extracts EXIF metadata, narrates privacy findings through an animated ghost character, plots photo locations on an interactive Google map, infers location roles (home/work) from GPS clusters, and lets users strip metadata with the Canvas API. Photos and metadata stay on the device. The only outbound requests are the Google Maps script and tiles (after an explicit acknowledgement) and optional Google reverse-geocode lookups that send only latitude and longitude (after explicit consent).
 
-The app is built with React 18, Vite, and TypeScript. It uses `exifr` for EXIF extraction, `react-leaflet` with `Leaflet.markercluster` for maps, the Canvas API for metadata removal, the Web Audio API for horror sound effects, and CSS animations plus a Canvas 2D particle system for visual atmosphere.
+The app is built with React 18, Vite, and TypeScript. It uses `exifr` for EXIF extraction, the Google Maps JavaScript API for maps, the Canvas API for metadata removal, the Web Audio API for horror sound effects, and CSS animations plus a Canvas 2D particle system for visual atmosphere.
 
 ---
 
@@ -39,7 +39,7 @@ User selects files                       Sample Photos button
     ┌─────┴──────────────────┐
     ▼                        ▼
   MapView              GhostSpeaksView
-  (Google Maps)           PhotoGridView
+  (Google Maps)          PhotoGridView
                         PhotoDetailView
                         BlindGhostView
                         PreventionGuideView
@@ -76,7 +76,7 @@ While at least one Photo is loaded, navigation persists across screens via a bot
 | `soundSystem` | AudioContext graph, named triggers, mute state | Web Audio API |
 | `sampleLoader` | `fetch` bundled JPEG assets, construct `Photo` objects | Vite asset imports |
 | `heicChecker` | Extension detection + `createImageBitmap` codec probe | Browser API |
-| `mapLayer` | Google Maps component tree, marker clustering | `@googlemaps/js-api-loader`, `@googlemaps/markerclusterer` |
+| `mapLayer` | Google Maps JavaScript API (map, satellite, hybrid and terrain views), marker clustering | `@googlemaps/js-api-loader`, `@googlemaps/markerclusterer` | |
 | `particleSystem` | Layered Canvas 2D fog behind the Landing_Page | Canvas API |
 
 ---
@@ -117,7 +117,7 @@ While at least one Photo is loaded, navigation persists across screens via a bot
             <StoryReveal />          // typewriter text reveal
           </GhostSpeaksScreen>
           <MapScreen>
-            <OsmNoticeModal />       // shown once before first tile load
+            <MapNoticeModal />       // shown once before the map loads
             <MapView>
               <TileLayer />
               <MarkerClusterGroup>
@@ -160,7 +160,7 @@ While at least one Photo is loaded, navigation persists across screens via a bot
 
 **`<GhostCharacter>`** — an SVG/CSS animated ghost that plays its walk cycle while story text is being revealed and idles (paused) afterwards. Closes eyes on successful clean operations.
 
-**`<MapView>`** — loads Google Maps through `@googlemaps/js-api-loader`. Defers rendering until the map notice has been dismissed. Uses `MarkerClusterer` from `@googlemaps/markerclusterer` for automatic clustering of overlapping markers. Shows an error with a link to `/photos` if the key is missing or the map fails to load.
+**`<MapView>`** — renders GoogleMapView (roadmap, satellite, hybrid, terrain) and uses `@googlemaps/markerclusterer` to cluster overlapping markers. Mounted only after the map notice has been acknowledged. When VITE_GOOGLE_MAPS_API_KEY is empty it shows "Map unavailable: a Google Maps API key is required. Your photo data is still shown in the photo grid." and never calls the loader; when the loader rejects or `gm_authFailure` fires it shows "The map could not load: <reason>. Your photo data is still shown in the photo grid." Both messages link to `/photos`.
 
 **`<RequirePhotos>`** — a route wrapper in `components/layout/`. Renders its child screen when `state.photos.length > 0`; otherwise renders `<Navigate to="/" replace />`. The Prevention Guide is not wrapped, so it stays reachable with no Photos loaded.
 
@@ -183,7 +183,7 @@ The Landing_Page is `EntryScreen` at `/`. It is one scrolling page with five `<s
 | Hero | `HeroSection` | `GhostEye` (tracking); title "EXIFEAR"; headline "Your photos are talking."; description "Exifear reads the hidden location, time and camera data in your photos, then helps you remove it."; `FileDropZone`; `SamplePhotosButton`; trust line "Your photos never leave your browser."; scroll cue linking to `#leak-demo` |
 | Leak Demo | `LeakDemo` | `SAMPLE_METADATA[0]` with its bundled image `sample_01.jpg`; rows for GPS coordinates, capture time, camera make, camera model and camera direction; the `DEMO_INFERENCE` line; a `DemoDataBadge` beside each of the six values |
 | How It Works | `HowItWorks` | Ordered list: 1. The Ghost Speaks (it tells you what your photos reveal); 2. The Map (it shows where your photos were taken); 3. Blind the Ghost (it removes the metadata and gives you clean copies) |
-| Trust | `TrustSection` | `PrivacyBanner`; the OpenStreetMap disclosure sentence from privacy rule 5; the cleaning caveat sentence from privacy rule 9 |
+| Trust | `TrustSection` | `PrivacyBanner`; the Google Maps disclosure sentence from privacy rule 5; the cleaning caveat sentence from privacy rule 9 |
 | Final CTA | `FinalCta` | `FileDropZone variant="compact"`; `SamplePhotosButton`; link to `/prevention`; footer line |
 
 **Layout.** Content max width 960 px, centred. The Hero has `min-height: 100svh` and places both buttons within the first viewport at 375 × 667 and 1280 × 720. The Leak Demo uses two columns (image, metadata) at ≥ 768 px and stacks below that. There is no horizontal scroll at 375 px.
@@ -299,7 +299,7 @@ export interface AppState {
   story: StoryResult | null;
   aiFingerprintResults: Record<string, AiFingerprintResult>; // keyed by photo.id
   isSampleSession: boolean;
-  osmNoticeAcknowledged: boolean;
+  mapNoticeAcknowledged: boolean;
   isMuted: boolean;
 }
 ```
@@ -362,7 +362,7 @@ src/
 │   ├── particles/
 │   │   └── ParticleCanvas.tsx
 │   └── ui/
-│       ├── OsmNoticeModal.tsx
+│       ├── MapNoticeModal.tsx
 │       ├── PrivacyBanner.tsx
 │       ├── FileDropZone.tsx    // 'full' and 'compact' variants
 │       ├── SamplePhotosButton.tsx
@@ -404,7 +404,7 @@ type Action =
   | { type: 'CLEAN_START';      photoId: string }
   | { type: 'CLEAN_DONE';       photoId: string; objectUrl: string }
   | { type: 'CLEAN_ERROR';      photoId: string; error: string }
-  | { type: 'OSM_NOTICE_ACK' }
+  | { type: 'MAP_NOTICE_ACK' }
   | { type: 'TOGGLE_MUTE' }
   | { type: 'RESET' };
 ```
@@ -599,7 +599,7 @@ deep hit plus rising dissonant saw swell (~3 s), scaled by CUE_GAIN_SCALE (0.6) 
 | Bulk clean partial failure | Per-photo error indicators; successful photos still downloadable |
 | C2PA parse failure | "AI fingerprint inspection could not be completed" notice on photo detail |
 | `AudioContext` creation blocked | Sound silently unavailable; mute toggle remains visible but inert |
-| Google Maps unavailable (load failure, bad key, billing or referrer error) | `MapView` shows "The map could not load: <reason>. Your photo data is still shown in the photo grid." with a link to `/photos`; no fake map is drawn |
+| Google Maps fails to load (no key, loader rejects or `gm_authFailure`) | `MapView` shows an explanatory message ("Map unavailable: a Google Maps API key is required..." or "The map could not load: <reason>...") with a link to `/photos`; the rest of the app keeps working |
 | Bundled font fails to load | Browser uses the fallback stack (`serif`, `system-ui`, `monospace`); no external request is made |
 | Leak Demo sample image fails to load | Metadata rows and badges still render; the image area shows its alt text "Sample photo (synthetic)" |
 | Photo screen URL opened with no Photos loaded | `RequirePhotos` redirects to `/` |
@@ -643,7 +643,7 @@ Tag format for each test:
 
 Integration tests cover:
 - Full upload → extract → map → clean pipeline with one real JPEG.
-- OSM notice appears before first tile load; tiles load after dismissal.
+- Google Maps notice appears before the map loads; the map loads after dismissal.
 - Mute toggle persists across screen transitions.
 - Sample photos load and show "Demo Data" indicator on every metadata field.
 - The Landing_Page makes no network request to any host other than the App's own origin.

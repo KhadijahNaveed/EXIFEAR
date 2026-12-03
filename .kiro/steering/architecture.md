@@ -21,7 +21,7 @@ Nine modules own distinct concerns and must not cross-import each other directly
 | `soundSystem` | `src/modules/soundSystem.ts` | Wraps Web Audio API. No React imports. |
 | `sampleLoader` | `src/modules/sampleLoader.ts` | Uses Vite static asset imports. No exifr calls. |
 | `heicChecker` | `src/modules/heicChecker.ts` | Uses `createImageBitmap` probe only. |
-| `mapLayer` | `src/components/map/` | Google Maps JavaScript API via `@googlemaps/js-api-loader` and `@googlemaps/markerclusterer`. Loaded only after the map notice is acknowledged. No metadata logic. |
+| `mapLayer` | `src/components/map/` | Google Maps JavaScript API via @googlemaps/js-api-loader and @googlemaps/markerclusterer; loaded only after the map notice is acknowledged. No metadata logic. |
 
 ## File and Folder Structure
 ```

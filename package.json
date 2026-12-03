@@ -1,6 +1,8 @@
 {
   "name": "exifear",
   "private": true,
+  "license": "Apache-2.0",
+  "author": "Khadijah Naveed",
   "version": "0.0.0",
   "type": "module",
   "scripts": {

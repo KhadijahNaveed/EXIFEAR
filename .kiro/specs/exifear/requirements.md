@@ -19,7 +19,7 @@ The application is built with React, Vite, and TypeScript. It uses `exifr` for E
 - **Sample_Photos**: Ten bundled JPEG files containing realistic synthetic EXIF and GPS data, used to demonstrate the App without requiring a User to upload personal photos.
 - **Ghost**: The animated character element rendered in the App that narrates privacy findings to the User.
 - **Story_Engine**: The App module that selects and fills creepy story templates using actual extracted metadata values.
-- **Map**: The interactive Google Maps map rendered in the App that displays Photo locations.
+- **Map**: The interactive map (Google Maps JavaScript API, loaded only after the Google notice is acknowledged) rendered in the App that displays Photo locations.
 - **Marker**: A clickable map element placed at the GPS coordinates of a Photo.
 - **Inference_Engine**: The App module that analyzes clusters of GPS coordinates and timestamps to produce cautious location-role inferences (e.g., home, work).
 - **Cleaner**: The App module that uses the Canvas API to decode a Photo and redraw it without EXIF metadata, producing a downloadable clean copy.
@@ -43,10 +43,10 @@ The application is built with React, Vite, and TypeScript. It uses `exifr` for E
 1. THE App SHALL process every Photo exclusively in browser memory using JavaScript APIs (FileReader, exifr, Canvas).
 2. THE App SHALL never transmit any Photo binary data, file name, or extracted metadata fields (including but not limited to timestamps, camera model, and author fields) to any server or third-party endpoint. The single exception is that, after the User grants consent as described in Requirement 16, THE App MAY send a Photo's GPS latitude and longitude, and nothing else from the Photo, to the Google Geocoding API for reverse geocoding.
 3. THE App SHALL display a privacy assurance statement on the entry screen that states, at minimum, that photos are processed locally in the browser and that no photo data is uploaded to any server.
-4. WHEN the User first activates the map feature, THE App SHALL display a notice that the map is loaded from Google Maps and that this reveals the approximate area the User is viewing to Google, before the Google Maps script or any map tile is requested.
+4. WHEN the User first activates the map feature, THE App SHALL display a notice before the map is loaded, stating that the map is loaded from Google Maps and reveals the approximate area the User is viewing to Google.
 5. IF photo processing via FileReader, exifr, or Canvas raises an error, THEN THE App SHALL present an error message indicating the failure and SHALL NOT transmit any photo data or partial metadata to any server or third-party endpoint.
 6. THE App SHALL resolve offline location names locally from a bundled offline city dataset, with no network request; real place names from Google are governed only by Requirement 16.
-7. THE App SHALL serve all fonts, scripts, stylesheets, images, and sounds from the App's own origin and SHALL NOT request any asset from a third-party server; the only permitted third-party requests are the Google Maps JavaScript API script and map tiles, loaded only after the notice in criterion 4 is acknowledged, and the consent-gated Google reverse-geocode requests described in Requirement 16.
+7. THE App SHALL serve all fonts, scripts, stylesheets, images, and sounds from the App's own origin and SHALL NOT request any asset from a third-party server; the only permitted third-party requests are the Google Maps JavaScript API script and tiles, requested only on the Map screen after the notice in criterion 4 is acknowledged, and the consent-gated Google reverse-geocode requests described in Requirement 16.
 
 ---
 
@@ -105,7 +105,7 @@ The application is built with React, Vite, and TypeScript. It uses `exifr` for E
 1. WHEN at least one Photo with GPS_Data has been processed, THE App SHALL render the Map plotting all GPS-tagged Photo locations within a single map view.
 2. THE Map SHALL place one Marker per Photo that has GPS_Data; IF two or more Photos share identical GPS coordinates, THEN THE App SHALL render a clustered Marker at that position indicating the count of overlapping Photos.
 3. WHEN the User clicks a Marker, THE App SHALL open a detail panel showing the corresponding Photo's preview, GPS coordinates, capture timestamp, camera make and model, and any location inferences derived from the GPS_Data such as a resolved place name (taken from a bundled offline dataset, e.g. "near Chicago, United States"); if a detail panel is already open, THE App SHALL replace its content with the newly selected Photo's data.
-4. THE Map SHALL use the Google Maps JavaScript API, loaded at runtime only on the Map screen after the notice in Requirement 1.4 is acknowledged; IF no Google Maps API key is configured or the API fails to load, THEN THE App SHALL display a message explaining that the map is unavailable and SHALL keep all other screens working.
+4. THE Map SHALL use the Google Maps JavaScript API (with map, satellite, hybrid and terrain views) and SHALL load only after the notice in Requirement 1.4 is acknowledged; IF no Google Maps key is configured or the Google Maps load fails, THEN THE App SHALL display a message explaining that the map is unavailable, link to the photo grid and keep all other screens working.
 5. IF all processed Photos lack GPS_Data, THEN THE App SHALL display an informational message on the Map screen explaining that no location data was found rather than rendering an empty map.
 6. THE Map SHALL support pan and zoom interactions across at least zoom levels 0 through 19 on both desktop and mobile viewports.
 

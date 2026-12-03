@@ -1,24 +1,24 @@
-// Covers R1.4: Google Maps disclosure modal shown before the map script or any tile is requested
+// Covers R1.4: Google Maps disclosure modal shown before any map tile is requested
 
 import React, { useEffect, useRef } from 'react';
-import styles from './OsmNoticeModal.module.css';
+import styles from './MapNoticeModal.module.css';
 
-export const OSM_DISCLOSURE =
+export const GOOGLE_DISCLOSURE =
   'The map is loaded from Google Maps. This reveals the approximate area you are viewing to Google.';
-export const OSM_REASSURANCE =
+export const MAP_REASSURANCE =
   'Your photos and their metadata are never sent. Only the map area you look at is requested.';
 
-interface OsmNoticeModalProps {
+interface MapNoticeModalProps {
   onAcknowledge: () => void;
   onCancel?: () => void;
 }
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-export default function OsmNoticeModal({
+export default function MapNoticeModal({
   onAcknowledge,
   onCancel,
-}: OsmNoticeModalProps): React.ReactElement {
+}: MapNoticeModalProps): React.ReactElement {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -65,17 +65,17 @@ export default function OsmNoticeModal({
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="osm-notice-title"
-        aria-describedby="osm-notice-desc"
+        aria-labelledby="map-notice-title"
+        aria-describedby="map-notice-desc"
         tabIndex={-1}
         onKeyDown={handleKeyDown}
       >
-        <h2 id="osm-notice-title" className={styles.title}>
+        <h2 id="map-notice-title" className={styles.title}>
           Before the map loads
         </h2>
-        <div id="osm-notice-desc">
-          <p className={styles.text}>{OSM_DISCLOSURE}</p>
-          <p className={styles.text}>{OSM_REASSURANCE}</p>
+        <div id="map-notice-desc">
+          <p className={styles.text}>{GOOGLE_DISCLOSURE}</p>
+          <p className={styles.text}>{MAP_REASSURANCE}</p>
         </div>
         <div className={styles.actions}>
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={onAcknowledge}>

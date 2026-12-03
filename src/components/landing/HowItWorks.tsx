@@ -58,7 +58,7 @@ const STEPS: readonly Step[] = [
   },
   {
     title: 'The Map',
-    text: 'Every location your photos leaked, pinned on one map.',
+    text: 'Every location your photos leaked, pinned on one Google Map, with satellite view.',
     icon: PinIcon,
   },
   {

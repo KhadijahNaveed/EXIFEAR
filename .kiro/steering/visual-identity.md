@@ -67,12 +67,12 @@ All colors are defined as CSS custom properties in `src/styles/theme.css`. Use t
   1. **Hero**: Ghost Eye, "EXIFEAR" title, headline, one-sentence description, Pick Photos and Try Sample Photos, one-line trust statement, scroll cue. Both buttons must be visible without scrolling at 375 × 667 and 1280 × 720.
   2. **Leak Demo**: one sample photo with GPS, time, camera make, model and direction plus one example inference. Every value has a visible "Demo Data" badge.
   3. **How It Works**: three numbered steps (The Ghost Speaks, The Map, Blind the Ghost).
-  4. **Trust**: local processing, the OpenStreetMap disclosure, and the cleaning caveat.
+  4. **Trust**: local processing, the Google Maps disclosure, and the cleaning caveat.
   5. **Final CTA**: Pick Photos, Try Sample Photos, a Prevention Guide link and a footer.
 - Content max width on the Landing_Page: 960 px. No horizontal scroll at 375 px.
 - Navigation (SideNav, BottomNav) is hidden while no photos are loaded. MuteToggle is always visible.
 - Ghost Speaks screen: dark vignette overlay, story text centered, photo eye-grid below.
-- Map screen: map fills remaining height; OSM notice modal appears before first tile load.
+- Map screen: map fills remaining height; Google Maps notice modal appears before the map loads.
 - Blind Ghost screen: ghost eye-closing animation after all selected photos are cleaned; background desaturates to grey scale (CSS `filter: grayscale(1)` transition over 800 ms) to signal "calm state."
 - All cards and panels use `border: 1px solid rgba(255,255,255,0.08)` and `border-radius: var(--radius-md, 8px)`.
 - Minimum touch target size: 44 × 44 px. Applied via `.touch-target` utility class.
